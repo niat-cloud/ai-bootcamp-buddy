@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NIAT AI Bootcamp Assistant
 
-## Getting Started
+A public web chatbot that answers questions about the NIAT AI Bootcamp, only from the files in the `knowledge/` folder. It replies in the language and script the user writes in (English, Hindi, Marathi, Telugu, Tamil, Kannada, Malayalam, Spanish and others, in native script or typed in English letters).
 
-First, run the development server:
+Built with Next.js (App Router), TypeScript, Tailwind CSS and the Claude API.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Status: demo (phase 1).** The chat, language handling, chat history, attachments and knowledge-base answering are built. Admin upload, logging of unanswered questions and analytics come in phase 2, after the demo is approved.
+
+## Folder structure
+
+```
+knowledge/                 The bot's only source of facts. Edit these to change answers.
+  01-knowledge-base.md       Bootcamp facts, one heading per topic
+  02-faqs.md                 The 51 FAQs
+  links.json                 Support email, registration link, NIAT application link
+app/
+  page.tsx                   The chat page
+  layout.tsx, globals.css    Font, colours, base styles
+  api/chat/route.ts          Chat API: checks the request, rate-limits, streams Claude's reply
+components/
+  ChatApp.tsx                Main screen: header, welcome screen, messages, sending
+  Sidebar.tsx                Chat history (a drawer on mobile): open, rename, delete, new chat
+  MessageBubble.tsx          One message: markdown, buttons, copy, thumbs, follow-up chips
+  Composer.tsx               Message box, file attachments and preview chips
+  Markdown.tsx, Icons.tsx
+lib/
+  prompt.ts                  The system prompt: answering rules and language rules
+  chat.ts                    Builds the Claude request (model, prompt caching), reads the reply
+  knowledge.ts               Loads knowledge/*.md, *.txt and links.json
+  rateLimit.ts               30 messages per 10 minutes per IP and per device
+  clientStore.ts             Device ID and chat history in the browser's localStorage
+  clientFiles.ts             Attachment checks and photo compression
+  types.ts                   Shared types and limits
+tests/language-tests.json    55 language test questions with the expected language and script
+scripts/run-language-tests.ts  Runs them and prints a pass/fail table
+public/logo.png              Placeholder logo. Replace with the NIAT logo (square, 256 px or larger).
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it on your computer
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Install Node.js 20 or newer.
+2. In this folder, run `npm install`.
+3. Copy `.env.example` to `.env.local` and set `ANTHROPIC_API_KEY`.
+4. Run `npm run dev` and open http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+| Variable | Required | Default | What it does |
+|---|---|---|---|
+| `ANTHROPIC_API_KEY` | Yes | none | Your Claude API key. Used only on the server; it is never sent to the browser. |
+| `CLAUDE_MODEL` | No | `claude-haiku-5-5` | The chat model. Set `claude-sonnet-5-5` for a stronger, more expensive model. |
+| `SUPPORT_EMAIL` | No | value in `knowledge/links.json` | The address in the fallback message and the "Talk to our team" button. |
+| `REGISTRATION_URL` | No | value in `knowledge/links.json` | The bootcamp registration link behind the "Register" button. |
+| `NIAT_APPLICATION_URL` | No | value in `knowledge/links.json` | The NIAT application link behind the "Apply to NIAT" button. |
+| `RATE_LIMIT_MAX` | No | `30` | Messages allowed per IP address and per device in one window. |
+| `RATE_LIMIT_WINDOW_MINUTES` | No | `10` | Length of the rate-limit window. |
+| `LANG_TEST_JUDGE_MODEL` | No | `claude-sonnet-5-5` | Used only by `npm run test:lang` to identify the reply language. |
 
-To learn more about Next.js, take a look at the following resources:
+If the support email or registration link is empty, the bot hides that button and does not invent a link.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy to Vercel
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Put this folder in a GitHub repository:
+   ```bash
+   git add -A
+   git commit -m "NIAT AI Bootcamp Assistant"
+   git remote add origin https://github.com/<your-account>/<your-repo>.git
+   git push -u origin main
+   ```
+2. Go to https://vercel.com/new, sign in, and import the repository. Vercel detects Next.js; keep the default build settings.
+3. Open **Environment Variables** and add `ANTHROPIC_API_KEY`. Add any optional variables from the table above.
+4. Click **Deploy**. Vercel gives you a public link such as `https://<project>.vercel.app`.
+5. Open the link on a phone and ask a question to check it.
 
-## Deploy on Vercel
+To deploy from the terminal instead: `npm i -g vercel`, then `vercel` (first deploy), `vercel env add ANTHROPIC_API_KEY production`, and `vercel --prod`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+After you change an environment variable in Vercel, redeploy (**Deployments → ⋯ → Redeploy**) so it takes effect.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Update the knowledge base
+
+1. Edit the files in `knowledge/`, or add a new `.md` or `.txt` file. Every `.md` and `.txt` file in that folder is loaded, in file-name order.
+2. Put links and the support email in `knowledge/links.json`: the official website, the registration form, the NIAT application link, and one live-session joining link per session language under `sessions.byLanguage`. The "Join the session" button opens the link matching the language of the reply, and shows every language when there is no match.
+3. Commit and push. Vercel redeploys in about a minute and the bot uses the new content.
+
+Write facts plainly, one topic per heading. The bot states only what these files say; anything missing gets the fallback message ("please write to us at …").
+
+Phase 2 adds an `/admin` page to upload FAQ files without a redeploy.
+
+## Language tests
+
+```bash
+npm run test:lang          # all 55 tests
+npm run test:lang -- mr-   # only tests whose id starts with "mr-"
+```
+
+Each question is sent through the real prompt. The reply's script is measured from its letters, and its language is identified by a separate Claude call. The table (question, expected, actual, pass/fail) is printed and saved, with every reply, to `tests/language-test-results.md`. This uses your API key and costs a few cents.
+
+## Good to know
+
+- **Chat history lives in the browser.** Each browser gets an anonymous device ID, and chats are saved in that browser's localStorage. Clearing browser data, or using another phone or browser, shows an empty history. Nothing about past chats is stored on the server.
+- **Attachments.** Images (JPG, PNG, WebP, GIF) and PDFs, up to 3 files per message and 5 MB per file. Photos are compressed in the browser before upload. Vercel limits a request to 4.5 MB, so the files in one message must total about 3 MB after compression; a larger PDF is rejected with a clear message. Phase 2 can lift this with Vercel Blob uploads.
+- **Attachments are not kept.** A file is sent with its own message only. Later messages in the chat see the file's name, not its contents.
+- **Rate limit.** Counted in server memory, per IP address and per device. On Vercel each server instance counts separately, so it is a first line of defence; phase 2 moves the counters to Vercel KV for an exact limit.
+- **Prompt caching.** The rules and the knowledge base are sent as a cached prefix, so repeat requests within 5 minutes pay about a tenth of the input price for them. The server log shows `cache_read` on each request.
+- **Thumbs up/down** are saved in the browser for now. Phase 2 logs them for review.

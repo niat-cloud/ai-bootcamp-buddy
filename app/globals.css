@@ -1,26 +1,162 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Colours from the NIAT AI Bootcamp site */
+  --color-brand: #8c2822;
+  --color-brand-dark: #6f1f1a;
+  --color-cream: #fbeee4;
+  --color-paper: #fffcf8;
+  --color-ink: #1f2a44;
+  --color-muted: #6a6672;
+  --color-line: #f0dfd3;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", "Noto Sans", "Noto Sans Devanagari",
+    "Noto Sans Telugu", "Noto Sans Tamil", "Noto Sans Kannada", "Noto Sans Malayalam", sans-serif;
+  --shadow-soft: 0 1px 2px rgb(140 40 34 / 0.05), 0 4px 14px rgb(140 40 34 / 0.07);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  -webkit-tap-highlight-color: transparent;
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Markdown inside bot bubbles */
+.md {
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+.md > * + * {
+  margin-top: 0.5rem;
+}
+.md ul,
+.md ol {
+  padding-left: 1.25rem;
+}
+.md ul {
+  list-style: disc;
+}
+.md ol {
+  list-style: decimal;
+}
+.md li + li {
+  margin-top: 0.2rem;
+}
+.md strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+.md a {
+  color: var(--color-brand-dark);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.md code {
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.9em;
+}
+
+/* Typing indicator */
+.typing-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--color-brand);
+  animation: typing 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing {
+  0%,
+  60%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .typing-dot {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+/* Mascot: gentle float, a wave and a blink. */
+.bot-float {
+  animation: bot-float 3.6s ease-in-out infinite;
+  overflow: visible;
+}
+.bot-wave {
+  transform-box: view-box;
+  transform-origin: 80px 88px;
+  animation: bot-wave 2.8s ease-in-out infinite;
+}
+.bot-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bot-blink 4.2s infinite;
+}
+@keyframes bot-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes bot-wave {
+  0%,
+  55%,
+  100% {
+    transform: rotate(0deg);
+  }
+  65%,
+  85% {
+    transform: rotate(-16deg);
+  }
+  75%,
+  95% {
+    transform: rotate(8deg);
+  }
+}
+@keyframes bot-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bot-float,
+  .bot-wave,
+  .bot-eyes {
+    animation: none;
+  }
 }

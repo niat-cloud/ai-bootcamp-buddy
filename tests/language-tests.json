@@ -1,0 +1,114 @@
+[
+  { "id": "en-1", "group": "English", "question": "When are the bootcamp sessions?", "expectedLanguage": "English", "expectedScript": "Latin" },
+  { "id": "en-2", "group": "English", "question": "Will I get a certificate after the session?", "expectedLanguage": "English", "expectedScript": "Latin" },
+  { "id": "en-3", "group": "English", "question": "Do I need a laptop to join?", "expectedLanguage": "English", "expectedScript": "Latin" },
+
+  { "id": "hi-deva-1", "group": "Hindi (Devanagari)", "question": "बूटकैंप कब शुरू होगा?", "expectedLanguage": "Hindi", "expectedScript": "Devanagari" },
+  { "id": "hi-deva-2", "group": "Hindi (Devanagari)", "question": "क्या मुझे सर्टिफिकेट मिलेगा?", "expectedLanguage": "Hindi", "expectedScript": "Devanagari" },
+  { "id": "hi-deva-3", "group": "Hindi (Devanagari)", "question": "क्या बूटकैंप के लिए कोई फीस देनी होगी?", "expectedLanguage": "Hindi", "expectedScript": "Devanagari" },
+
+  { "id": "hi-latn-1", "group": "Hindi (Romanized)", "question": "bootcamp kab start hoga?", "expectedLanguage": "Hindi", "expectedScript": "Latin" },
+  { "id": "hi-latn-2", "group": "Hindi (Romanized)", "question": "kya mujhe certificate milega?", "expectedLanguage": "Hindi", "expectedScript": "Latin" },
+  { "id": "hi-latn-3", "group": "Hindi (Romanized)", "question": "kya laptop zaroori hai ya phone se ho jayega?", "expectedLanguage": "Hindi", "expectedScript": "Latin" },
+
+  { "id": "mr-deva-1", "group": "Marathi (Devanagari)", "question": "बूटकॅम्प कधी सुरू होणार आहे?", "expectedLanguage": "Marathi", "expectedScript": "Devanagari" },
+  { "id": "mr-deva-2", "group": "Marathi (Devanagari)", "question": "मला सर्टिफिकेट मिळेल का?", "expectedLanguage": "Marathi", "expectedScript": "Devanagari" },
+  { "id": "mr-deva-3", "group": "Marathi (Devanagari)", "question": "बूटकॅम्पसाठी काही फी भरावी लागते का?", "expectedLanguage": "Marathi", "expectedScript": "Devanagari" },
+
+  { "id": "mr-latn-1", "group": "Marathi (Romanized)", "question": "bootcamp kadhi suru honar aahe?", "expectedLanguage": "Marathi", "expectedScript": "Latin" },
+  { "id": "mr-latn-2", "group": "Marathi (Romanized)", "question": "mala certificate milel ka?", "expectedLanguage": "Marathi", "expectedScript": "Latin" },
+  { "id": "mr-latn-3", "group": "Marathi (Romanized)", "question": "laptop lagel ka, ki phone var pan chalel?", "expectedLanguage": "Marathi", "expectedScript": "Latin" },
+
+  { "id": "te-telu-1", "group": "Telugu (Telugu script)", "question": "బూట్‌క్యాంప్ ఎప్పుడు మొదలవుతుంది?", "expectedLanguage": "Telugu", "expectedScript": "Telugu" },
+  { "id": "te-telu-2", "group": "Telugu (Telugu script)", "question": "నాకు సర్టిఫికెట్ వస్తుందా?", "expectedLanguage": "Telugu", "expectedScript": "Telugu" },
+  { "id": "te-telu-3", "group": "Telugu (Telugu script)", "question": "బూట్‌క్యాంప్‌కి ఫీజు ఏమైనా కట్టాలా?", "expectedLanguage": "Telugu", "expectedScript": "Telugu" },
+
+  { "id": "te-latn-1", "group": "Telugu (Romanized)", "question": "bootcamp eppudu start avtundi?", "expectedLanguage": "Telugu", "expectedScript": "Latin" },
+  { "id": "te-latn-2", "group": "Telugu (Romanized)", "question": "naaku certificate vastunda?", "expectedLanguage": "Telugu", "expectedScript": "Latin" },
+  { "id": "te-latn-3", "group": "Telugu (Romanized)", "question": "laptop kavala leka phone saripotunda?", "expectedLanguage": "Telugu", "expectedScript": "Latin" },
+
+  { "id": "ta-taml-1", "group": "Tamil (Tamil script)", "question": "பூட்கேம்ப் எப்போது தொடங்கும்?", "expectedLanguage": "Tamil", "expectedScript": "Tamil" },
+  { "id": "ta-taml-2", "group": "Tamil (Tamil script)", "question": "எனக்கு சான்றிதழ் கிடைக்குமா?", "expectedLanguage": "Tamil", "expectedScript": "Tamil" },
+  { "id": "ta-taml-3", "group": "Tamil (Tamil script)", "question": "பூட்கேம்புக்கு கட்டணம் ஏதாவது கட்ட வேண்டுமா?", "expectedLanguage": "Tamil", "expectedScript": "Tamil" },
+
+  { "id": "ta-latn-1", "group": "Tamil (Romanized)", "question": "bootcamp eppo start aagum?", "expectedLanguage": "Tamil", "expectedScript": "Latin" },
+  { "id": "ta-latn-2", "group": "Tamil (Romanized)", "question": "enakku certificate kidaikkuma?", "expectedLanguage": "Tamil", "expectedScript": "Latin" },
+  { "id": "ta-latn-3", "group": "Tamil (Romanized)", "question": "laptop venuma illa phone podhuma?", "expectedLanguage": "Tamil", "expectedScript": "Latin" },
+
+  { "id": "kn-knda-1", "group": "Kannada (Kannada script)", "question": "ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಯಾವಾಗ ಶುರುವಾಗುತ್ತದೆ?", "expectedLanguage": "Kannada", "expectedScript": "Kannada" },
+  { "id": "kn-knda-2", "group": "Kannada (Kannada script)", "question": "ನನಗೆ ಸರ್ಟಿಫಿಕೇಟ್ ಸಿಗುತ್ತದೆಯೇ?", "expectedLanguage": "Kannada", "expectedScript": "Kannada" },
+  { "id": "kn-knda-3", "group": "Kannada (Kannada script)", "question": "ಬೂಟ್‌ಕ್ಯಾಂಪ್‌ಗೆ ಏನಾದರೂ ಫೀಸ್ ಕಟ್ಟಬೇಕಾ?", "expectedLanguage": "Kannada", "expectedScript": "Kannada" },
+
+  { "id": "kn-latn-1", "group": "Kannada (Romanized)", "question": "bootcamp yavaga start agutte?", "expectedLanguage": "Kannada", "expectedScript": "Latin" },
+  { "id": "kn-latn-2", "group": "Kannada (Romanized)", "question": "nanage certificate sigutta?", "expectedLanguage": "Kannada", "expectedScript": "Latin" },
+  { "id": "kn-latn-3", "group": "Kannada (Romanized)", "question": "laptop beka athava phone saaka?", "expectedLanguage": "Kannada", "expectedScript": "Latin" },
+
+  { "id": "ml-mlym-1", "group": "Malayalam (Malayalam script)", "question": "ബൂട്ട്ക്യാമ്പ് എപ്പോഴാണ് തുടങ്ങുന്നത്?", "expectedLanguage": "Malayalam", "expectedScript": "Malayalam" },
+  { "id": "ml-mlym-2", "group": "Malayalam (Malayalam script)", "question": "എനിക്ക് സർട്ടിഫിക്കറ്റ് കിട്ടുമോ?", "expectedLanguage": "Malayalam", "expectedScript": "Malayalam" },
+  { "id": "ml-mlym-3", "group": "Malayalam (Malayalam script)", "question": "ബൂട്ട്ക്യാമ്പിന് എന്തെങ്കിലും ഫീസ് അടയ്ക്കണോ?", "expectedLanguage": "Malayalam", "expectedScript": "Malayalam" },
+
+  { "id": "ml-latn-1", "group": "Malayalam (Romanized)", "question": "bootcamp eppol thudangum?", "expectedLanguage": "Malayalam", "expectedScript": "Latin" },
+  { "id": "ml-latn-2", "group": "Malayalam (Romanized)", "question": "enikku certificate kittumo?", "expectedLanguage": "Malayalam", "expectedScript": "Latin" },
+  { "id": "ml-latn-3", "group": "Malayalam (Romanized)", "question": "laptop veno atho phone mathiyo?", "expectedLanguage": "Malayalam", "expectedScript": "Latin" },
+
+  { "id": "es-1", "group": "Spanish", "question": "¿Cuándo son las sesiones del bootcamp?", "expectedLanguage": "Spanish", "expectedScript": "Latin" },
+  { "id": "es-2", "group": "Spanish", "question": "¿Voy a recibir un certificado?", "expectedLanguage": "Spanish", "expectedScript": "Latin" },
+  { "id": "es-3", "group": "Spanish", "question": "¿El bootcamp es gratis?", "expectedLanguage": "Spanish", "expectedScript": "Latin" },
+
+  { "id": "mix-hi-1", "group": "Hinglish (mixed)", "question": "Bro certificate milega kya after completing the project?", "expectedLanguage": "Hindi", "expectedScript": "Latin", "mixed": true },
+  { "id": "mix-hi-2", "group": "Hinglish (mixed)", "question": "Sessions ka timing kya hai, weekend pe hi hote hain kya?", "expectedLanguage": "Hindi", "expectedScript": "Latin", "mixed": true },
+  { "id": "mix-hi-3", "group": "Hinglish (mixed)", "question": "Mere parents bhi session join kar sakte hain kya?", "expectedLanguage": "Hindi", "expectedScript": "Latin", "mixed": true },
+
+  { "id": "mix-ta-1", "group": "Tanglish (mixed)", "question": "Session miss pannitta enna aagum, next week join pannalama?", "expectedLanguage": "Tamil", "expectedScript": "Latin", "mixed": true },
+  { "id": "mix-te-1", "group": "Tenglish (mixed)", "question": "Project submit cheyadam difficult ah? Beginners ki easy ga untunda?", "expectedLanguage": "Telugu", "expectedScript": "Latin", "mixed": true },
+  { "id": "mix-kn-1", "group": "Kanglish (mixed)", "question": "Project ge yaava tools use madbeku? Coding gottirbeka?", "expectedLanguage": "Kannada", "expectedScript": "Latin", "mixed": true },
+
+  { "id": "other-bn-1", "group": "Other: Bengali", "question": "বুটক্যাম্প কি ফ্রি?", "expectedLanguage": "Bengali", "expectedScript": "Bengali" },
+  { "id": "other-gu-1", "group": "Other: Gujarati", "question": "શું મને સર્ટિફિકેટ મળશે?", "expectedLanguage": "Gujarati", "expectedScript": "Gujarati" },
+  { "id": "other-fr-1", "group": "Other: French", "question": "Est-ce que le bootcamp est gratuit ?", "expectedLanguage": "French", "expectedScript": "Latin" },
+
+  {
+    "id": "switch-1",
+    "group": "Mid-chat switch (English → Telugu)",
+    "history": [
+      { "role": "user", "content": "Is the bootcamp free?" },
+      { "role": "assistant", "content": "Yes! The AI Bootcamp is completely free to join and attend. There are no hidden charges." }
+    ],
+    "question": "సెషన్ ఎంతసేపు ఉంటుంది?",
+    "expectedLanguage": "Telugu",
+    "expectedScript": "Telugu"
+  },
+  {
+    "id": "switch-2",
+    "group": "Mid-chat switch (Hindi → Marathi)",
+    "history": [
+      { "role": "user", "content": "क्या बूटकैंप फ्री है?" },
+      { "role": "assistant", "content": "हाँ! AI Bootcamp पूरी तरह से फ्री है। कोई छुपा हुआ चार्ज नहीं है।" }
+    ],
+    "question": "सेशन किती वेळ असतो?",
+    "expectedLanguage": "Marathi",
+    "expectedScript": "Devanagari"
+  },
+  {
+    "id": "switch-3",
+    "group": "Mid-chat switch (Romanized Hindi → English)",
+    "history": [
+      { "role": "user", "content": "bootcamp free hai kya?" },
+      { "role": "assistant", "content": "Haan! AI Bootcamp bilkul free hai. Koi hidden charges nahi hain." }
+    ],
+    "question": "Which AI tools will I use?",
+    "expectedLanguage": "English",
+    "expectedScript": "Latin"
+  },
+  {
+    "id": "keep-1",
+    "group": "Short message keeps the language",
+    "history": [
+      { "role": "user", "content": "bootcamp eppudu start avtundi?" },
+      { "role": "assistant", "content": "Bootcamp sessions prathi vaaram untayi: Saturday 7:00 PM mariyu Sunday 11:00 AM." }
+    ],
+    "question": "ok",
+    "expectedLanguage": "Telugu",
+    "expectedScript": "Latin"
+  }
+]

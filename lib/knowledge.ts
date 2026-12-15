@@ -1,0 +1,68 @@
+// Server-only: reads the /knowledge folder from disk.
+import fs from "node:fs";
+import path from "node:path";
+import type { PublicLinks } from "./types";
+
+const KNOWLEDGE_DIR = path.join(process.cwd(), "knowledge");
+
+// Cached in production only. In development the files are re-read on every request, so edits to
+// /knowledge show up without restarting the server.
+const CACHE = process.env.NODE_ENV === "production";
+let cachedText: string | null = null;
+let cachedLinks: PublicLinks | null = null;
+
+/**
+ * Reads every .md / .txt file in /knowledge, in file-name order, into one string.
+ * The order is fixed so the prompt stays byte-identical between requests (needed for prompt caching).
+ */
+export function loadKnowledgeText(): string {
+  if (CACHE && cachedText !== null) return cachedText;
+  const files = fs
+    .readdirSync(KNOWLEDGE_DIR)
+    .filter((f) => /\.(md|txt)$/i.test(f))
+    .sort((a, b) => a.localeCompare(b, "en"));
+  cachedText = files
+    .map((f) => {
+      const body = fs.readFileSync(path.join(KNOWLEDGE_DIR, f), "utf8").replace(/^﻿/, "").trim();
+      return `<document name="${f}">\n${body}\n</document>`;
+    })
+    .join("\n\n");
+  return cachedText;
+}
+
+const clean = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+const httpUrl = (v: unknown) => (/^https?:\/\//i.test(clean(v)) ? clean(v) : "");
+
+/** Reads /knowledge/links.json. Environment variables win, so links can change without a code change. */
+export function loadLinks(): PublicLinks {
+  if (CACHE && cachedLinks) return cachedLinks;
+  let raw: Record<string, unknown> = {};
+  try {
+    raw = JSON.parse(fs.readFileSync(path.join(KNOWLEDGE_DIR, "links.json"), "utf8"));
+  } catch {
+    // No links file: every link stays empty and the matching buttons are hidden.
+  }
+  const reg = (raw.registration ?? {}) as Record<string, unknown>;
+  const app = (raw.niatApplication ?? {}) as Record<string, unknown>;
+  const web = (raw.website ?? {}) as Record<string, unknown>;
+  const sessions = (raw.sessions ?? {}) as Record<string, unknown>;
+  const byLanguage: Record<string, string> = {};
+  for (const [lang, url] of Object.entries((sessions.byLanguage ?? {}) as Record<string, unknown>)) {
+    if (httpUrl(url)) byLanguage[lang.trim()] = httpUrl(url);
+  }
+  const email = clean(process.env.SUPPORT_EMAIL) || clean(raw.supportEmail);
+  cachedLinks = {
+    supportEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "",
+    registration: {
+      label: clean(reg.label) || "Register for the AI Bootcamp",
+      url: httpUrl(process.env.REGISTRATION_URL) || httpUrl(reg.url),
+    },
+    website: { label: clean(web.label) || "Visit the AI Bootcamp website", url: httpUrl(web.url) },
+    sessions: { byLanguage },
+    niatApplication: {
+      label: clean(app.label) || "Apply to NIAT",
+      url: httpUrl(process.env.NIAT_APPLICATION_URL) || httpUrl(app.url),
+    },
+  };
+  return cachedLinks;
+}

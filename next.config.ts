@@ -1,9 +1,12 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // The chat API reads the /knowledge folder at run time, so it must be shipped with the function.
+  outputFileTracingIncludes: {
+    "/api/chat": ["./knowledge/**/*"],
+    "/": ["./knowledge/**/*"],
+  },
+  // Tailwind CSS v4.
   turbopack: {
     rules: {
       "*.css": {
