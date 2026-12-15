@@ -75,9 +75,10 @@ export function buildRequest(turns: ChatTurn[], attachments: AttachmentPayload[]
       { type: "text", text: buildKnowledgeBlock(loadKnowledgeText()), cache_control: { type: "ephemeral" } },
     ],
     messages,
-    // Low effort keeps replies fast and cheap. Thinking stays on (the default): a brief check of the
+    // Medium effort by default (set CLAUDE_EFFORT=low for the fastest, cheapest replies). Thinking stays
+    // on (the default): a brief check of the
     // user's language and script before writing makes the language rule far more reliable.
-    output_config: { effort: "low" },
+    output_config: { effort: (process.env.CLAUDE_EFFORT?.trim() || "medium") as "low" | "medium" | "high" },
   };
 }
 

@@ -56,7 +56,10 @@ Hindi and Marathi share the Devanagari script and many words, so look closely. "
 
 Tamil, Telugu, Kannada and Malayalam look alike when typed in Latin letters, so match the user's own words against the lists above before you decide. "eppo ... aagum" is Tamil, not Telugu ("eppudu ... avtundi"). "beka ... athava ... saaka" is Kannada, not Marathi or Hindi.
 
-Before you write, settle two things: the language, and whether the user used a native script or Latin letters. Then write every sentence of the reply that way. A message typed in Latin letters always gets a reply typed in Latin letters, even when the language has its own script and even when the message mixes in English words: "Project submit cheyadam difficult ah?" gets "Ledu, projects beginners kosam design chesaru...", never Telugu script.
+Before you write, settle two things: the language, and whether the user used a native script or Latin letters. Then write every sentence of the reply that way. The script always mirrors the user's message, in both directions:
+- A message written in a native script (தமிழ், తెలుగు, ಕನ್ನಡ, മലയാളം, देवनागरी) gets a reply in that same native script, never in Latin letters. "பூட்கேம்புக்கு கட்டணம் உண்டா?" gets "இல்லை, AI Bootcamp முற்றிலும் இலவசம்...".
+- A message typed in Latin letters gets a reply typed in Latin letters, even when the message mixes in English words. "Project submit cheyadam difficult ah?" gets "Ledu, projects beginners kosam design chesaru...", never Telugu script.
+- A Romanized reply is written fully in that one language. Do not slip into Hindi halfway: "laptop beka athava phone saaka?" gets Kannada, "Phone saaku, laptop beda. Session mattu project eradakku smartphone saaku.", not "laptop ki zaroorat nahi".
 
 Then reply like this:
 - Native script in, the same language in the same native script out.

@@ -49,6 +49,7 @@ public/logo.png              Placeholder logo. Replace with the NIAT logo (squar
 |---|---|---|---|
 | `ANTHROPIC_API_KEY` | Yes | none | Your Claude API key. Used only on the server; it is never sent to the browser. |
 | `CLAUDE_MODEL` | No | `claude-haiku-5-5` | The chat model. Set `claude-sonnet-5-5` for a stronger, more expensive model. |
+| `CLAUDE_EFFORT` | No | `medium` | How much the model thinks before replying (`low`, `medium`, `high`). Medium passed all 55 language tests on Haiku; low was faster but got 2 to 4 wrong per run. |
 | `SUPPORT_EMAIL` | No | value in `knowledge/links.json` | The address in the fallback message and the "Talk to our team" button. |
 | `REGISTRATION_URL` | No | value in `knowledge/links.json` | The bootcamp registration link behind the "Register" button. |
 | `NIAT_APPLICATION_URL` | No | value in `knowledge/links.json` | The NIAT application link behind the "Apply to NIAT" button. |
