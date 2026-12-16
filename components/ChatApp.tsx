@@ -7,7 +7,7 @@ import { getDeviceId, loadChats, saveChats, titleFrom, uuid, type Chat, type Cha
 import type { ChatRequestBody, PublicLinks, StreamEvent } from "@/lib/types";
 import { BotMascot } from "./Bot";
 import { Composer } from "./Composer";
-import { MailIcon, MenuIcon } from "./Icons";
+import { CloseIcon, MailIcon, MenuIcon } from "./Icons";
 import { MessageBubble, supportMailto } from "./MessageBubble";
 import { Sidebar } from "./Sidebar";
 
@@ -31,7 +31,8 @@ function historyText(m: ChatMessage): string {
   return m.content;
 }
 
-export function ChatApp({ links }: { links: PublicLinks }) {
+/** embed: true when the chat runs inside the website widget, which adds a close button. */
+export function ChatApp({ links, embed = false }: { links: PublicLinks; embed?: boolean }) {
   const [deviceId, setDeviceId] = useState("");
   const [chats, setChats] = useState<Chat[]>([]);
   const [activeId, setActiveId] = useState<string | null>(null);
@@ -251,6 +252,15 @@ export function ChatApp({ links }: { links: PublicLinks }) {
             <span className="hidden sm:inline">Talk to our team</span>
           </a>
         )}
+        {embed && (
+          <button
+            onClick={() => window.parent.postMessage({ type: "niat-chat:close" }, "*")}
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-ink hover:bg-cream"
+            aria-label="Close chat"
+          >
+            <CloseIcon />
+          </button>
+        )}
       </header>
 
       <div className="flex min-h-0 flex-1">
@@ -276,7 +286,7 @@ export function ChatApp({ links }: { links: PublicLinks }) {
           >
             {messages.length === 0 ? (
               <div className="mx-auto flex min-h-full w-full max-w-2xl flex-col items-center justify-center px-5 py-6 text-center">
-                <BotMascot size={112} />
+                <BotMascot size={embed ? 92 : 112} />
                 <h2 className="mt-4 text-2xl font-semibold tracking-tight text-ink">
                   Hi! Ask me about the <span className="whitespace-nowrap text-brand">AI Bootcamp</span>
                 </h2>

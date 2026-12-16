@@ -33,6 +33,9 @@ lib/
   types.ts                   Shared types and limits
 tests/language-tests.json    55 language test questions with the expected language and script
 scripts/run-language-tests.ts  Runs them and prints a pass/fail table
+public/widget.js             The website widget: floating button + chat panel (see "Add the chat to your website")
+public/widget-demo.html      A dark test page that shows the widget
+app/embed/page.tsx           The chat as shown inside the widget
 public/logo.png              Placeholder logo. Replace with the NIAT logo (square, 256 px or larger).
 ```
 
@@ -76,6 +79,26 @@ If the support email or registration link is empty, the bot hides that button an
 To deploy from the terminal instead: `npm i -g vercel`, then `vercel` (first deploy), `vercel env add ANTHROPIC_API_KEY production`, and `vercel --prod`.
 
 After you change an environment variable in Vercel, redeploy (**Deployments → ⋯ → Redeploy**) so it takes effect.
+
+## Add the chat to your website
+
+Paste this one line just before `</body>` on any page of your site (use your own Vercel address):
+
+```html
+<script src="https://ai-bootcamp-buddy.vercel.app/widget.js" async></script>
+```
+
+It adds a floating button with the robot at the bottom-right corner. Tapping it opens the chat in a panel on computers and full screen on phones. The chat loads only when a visitor opens it, so the page's loading speed is not affected.
+
+Optional settings, added to the same tag:
+
+| Attribute | Example | What it does |
+|---|---|---|
+| `data-label` | `data-label="Chat with us"` | Text on the button. Default: "Ask a question". |
+| `data-greeting` | `data-greeting=""` | The small greeting bubble shown once per visit. An empty value turns it off. |
+| `data-position` | `data-position="left"` | Puts the widget at the bottom-left. |
+
+To preview it on a dark test page, open `/widget-demo.html` on your deployment. The widget's code is `public/widget.js`; the chat it shows is the `/embed` page.
 
 ## Update the knowledge base
 
