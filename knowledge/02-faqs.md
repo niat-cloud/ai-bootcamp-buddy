@@ -153,13 +153,10 @@ No. No one is guaranteed a scholarship. You get a chance, based on the eligibili
 NIAT stands for NxtWave of Innovation in Advanced Technologies. It helps students build industry-ready technology skills along with their degree through real-world projects. Students across 25+ universities in India learn through NIAT programs.
 
 ### BC045: What is the NAT exam?
-The NAT exam is the way to get admission into NIAT for engineering. You can apply here: https://apply.niatindia.com/login?application_id=fb15bec2-c075-46ad-a2e9-28156294182c&utm_medium=online-ai-bootcamp-session&utm_source=cba&utm_campaign=assl-cba-application and use the coupon code NIATK8W.
+The NAT exam is the way to get admission into NIAT for engineering. You can apply and register for it online through the NAT application link.
 
-### BC046: How do I apply to NIAT?
-Apply online through the NAT application link: https://apply.niatindia.com/login?application_id=fb15bec2-c075-46ad-a2e9-28156294182c&utm_medium=online-ai-bootcamp-session&utm_source=cba&utm_campaign=assl-cba-application Use the coupon code NIATK8W when you apply.
-
-### BC047: Is there a coupon code for the NIAT application?
-Yes. Use the coupon code NIATK8W when you apply through the NAT application link: https://apply.niatindia.com/login?application_id=fb15bec2-c075-46ad-a2e9-28156294182c&utm_medium=online-ai-bootcamp-session&utm_source=cba&utm_campaign=assl-cba-application
+### BC046: How do I apply to NIAT or register for the NAT exam?
+Apply online through the NAT application link. The same link is used to apply for and register for the NAT exam.
 
 ### BC048: How many students have joined the AI Bootcamp?
 19,000+ students have registered, 3,500+ projects have been submitted and 800+ schools have been onboarded.

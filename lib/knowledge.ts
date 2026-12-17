@@ -46,9 +46,14 @@ export function loadLinks(): PublicLinks {
   const app = (raw.niatApplication ?? {}) as Record<string, unknown>;
   const web = (raw.website ?? {}) as Record<string, unknown>;
   const sessions = (raw.sessions ?? {}) as Record<string, unknown>;
-  const byLanguage: Record<string, string> = {};
-  for (const [lang, url] of Object.entries((sessions.byLanguage ?? {}) as Record<string, unknown>)) {
-    if (httpUrl(url)) byLanguage[lang.trim()] = httpUrl(url);
+  // Only days that have at least one valid link are kept.
+  const byDay: Record<string, Record<string, string>> = {};
+  for (const [day, langs] of Object.entries((sessions.byDay ?? {}) as Record<string, unknown>)) {
+    const valid: Record<string, string> = {};
+    for (const [lang, url] of Object.entries((langs ?? {}) as Record<string, unknown>)) {
+      if (httpUrl(url)) valid[lang.trim()] = httpUrl(url);
+    }
+    if (Object.keys(valid).length > 0) byDay[day.trim()] = valid;
   }
   const email = clean(process.env.SUPPORT_EMAIL) || clean(raw.supportEmail);
   cachedLinks = {
@@ -58,9 +63,9 @@ export function loadLinks(): PublicLinks {
       url: httpUrl(process.env.REGISTRATION_URL) || httpUrl(reg.url),
     },
     website: { label: clean(web.label) || "Visit the AI Bootcamp website", url: httpUrl(web.url) },
-    sessions: { byLanguage },
+    sessions: { byDay },
     niatApplication: {
-      label: clean(app.label) || "Apply to NIAT",
+      label: clean(app.label) || "Apply for the NAT exam",
       url: httpUrl(process.env.NIAT_APPLICATION_URL) || httpUrl(app.url),
     },
   };

@@ -12,6 +12,8 @@ export interface ReplyMeta {
   /** True when the reply mixes the language with English (Hinglish, Tanglish...). */
   mixed: boolean;
   status: ReplyStatus;
+  /** The session day the user asked about ("Saturday", "Sunday"), or "" when not known. */
+  day?: string;
   actions: ActionId[];
   followups: string[];
 }
@@ -20,8 +22,8 @@ export interface PublicLinks {
   supportEmail: string;
   website: { label: string; url: string };
   registration: { label: string; url: string };
-  /** Joining links for the live sessions, one per session language, e.g. { Hindi: "https://..." }. */
-  sessions: { byLanguage: Record<string, string> };
+  /** Joining links for the live sessions: day -> session language -> link, e.g. { Sunday: { Hindi: "https://..." } }. */
+  sessions: { byDay: Record<string, Record<string, string>> };
   niatApplication: { label: string; url: string };
 }
 

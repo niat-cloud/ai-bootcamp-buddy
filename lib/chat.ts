@@ -94,6 +94,7 @@ export function parseMeta(raw: string, links: PublicLinks = loadLinks()): ReplyM
     if (typeof j.lang === "string") meta.lang = j.lang.slice(0, 40);
     if (typeof j.script === "string") meta.script = j.script.slice(0, 40);
     meta.mixed = j.mixed === true;
+    if (typeof j.day === "string") meta.day = j.day.slice(0, 20);
     if (STATUSES.includes(j.status as ReplyStatus)) meta.status = j.status as ReplyStatus;
     if (Array.isArray(j.actions)) meta.actions = j.actions.filter((a): a is ActionId => typeof a === "string") as ActionId[];
     if (Array.isArray(j.followups)) {
@@ -108,7 +109,7 @@ export function parseMeta(raw: string, links: PublicLinks = loadLinks()): ReplyM
   // Only buttons that have a real link behind them. The model never supplies a URL itself.
   const available: Record<ActionId, boolean> = {
     register: links.registration.url !== "",
-    join_session: Object.keys(links.sessions.byLanguage).length > 0,
+    join_session: Object.keys(links.sessions.byDay).length > 0,
     website: links.website.url !== "",
     apply_niat: links.niatApplication.url !== "",
     support: links.supportEmail !== "",

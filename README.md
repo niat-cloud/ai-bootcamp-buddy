@@ -11,7 +11,7 @@ Built with Next.js (App Router), TypeScript, Tailwind CSS and the Claude API.
 ```
 knowledge/                 The bot's only source of facts. Edit these to change answers.
   01-knowledge-base.md       Bootcamp facts, one heading per topic
-  02-faqs.md                 The 51 FAQs
+  02-faqs.md                 The 50 FAQs
   links.json                 Support email, registration link, NIAT application link
 app/
   page.tsx                   Home page: a simple page with the chat widget at the bottom-right
@@ -104,7 +104,7 @@ To preview it on a dark test page, open `/widget-demo.html` on your deployment. 
 ## Update the knowledge base
 
 1. Edit the files in `knowledge/`, or add a new `.md` or `.txt` file. Every `.md` and `.txt` file in that folder is loaded, in file-name order.
-2. Put links and the support email in `knowledge/links.json`: the official website, the registration form, the NIAT application link, and one live-session joining link per session language under `sessions.byLanguage`. The "Join the session" button opens the link matching the language of the reply, and shows every language when there is no match.
+2. Put links and the support email in `knowledge/links.json`: the official website, the registration form, the NIAT application link, and the live-session joining links under `sessions.byDay` (one block per day, one link per session language). The "Join the session" button opens the link matching the language of the reply, and shows every language when there is no match. If more than one day has links, the bot first asks the user which day they registered for.
 3. Commit and push. Vercel redeploys in about a minute and the bot uses the new content.
 
 Write facts plainly, one topic per heading. The bot states only what these files say; anything missing gets the fallback message ("please write to us at …").

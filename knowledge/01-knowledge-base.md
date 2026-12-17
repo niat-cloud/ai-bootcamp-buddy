@@ -111,9 +111,9 @@ The bootcamp does **not** guarantee jobs, salary packages, admissions, ranks, ex
 
 ## The NAT exam
 
-The NAT exam is the way to get admission into NIAT for engineering.
+- The NAT exam is the way to get admission into NIAT for engineering.
+- Students apply and register for the NAT exam online, through the NAT application link.
 
 ## How to apply to NIAT
 
-- **Application link:** https://apply.niatindia.com/login?application_id=fb15bec2-c075-46ad-a2e9-28156294182c&utm_medium=online-ai-bootcamp-session&utm_source=cba&utm_campaign=assl-cba-application
-- **Coupon code:** NIATK8W (use it when you apply)
+- Apply online through the NAT application link. The same link is used to apply for and register for the NAT exam.

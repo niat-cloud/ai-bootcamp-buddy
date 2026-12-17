@@ -10,16 +10,19 @@
     "url": "https://forms.niatindia.com/register/ai-super-league-registration?utm_medium=niat_website&utm_source=niat_website&utm_campaign=assl"
   },
   "sessions": {
-    "_note": "TEMPORARY joining links for the live sessions, one per session language.",
-    "byLanguage": {
-      "Hindi": "https://meetings.ccbp.in/mid/ai-bootcamp?auto_redirect=1&custom_id=",
-      "Telugu": "https://meetings.ccbp.in/mid/ai-bootcamp-a3?auto_redirect=1&custom_id=",
-      "Tamil": "https://meetings.ccbp.in/mid/mega-ai-buildathon?auto_redirect=1&custom_id=",
-      "Kannada": "https://meetings.ccbp.in/mid/ai-bootcamp-a2?auto_redirect=1&custom_id="
+    "_note": "Joining links for the live sessions: one block per day, one link per session language. Leave a day empty ({}) until you have its links. When more than one day has links, the bot asks the user which day they registered for.",
+    "byDay": {
+      "Saturday": {},
+      "Sunday": {
+        "Hindi": "https://meetings.ccbp.in/mid/ai-bootcamp?auto_redirect=1&custom_id=",
+        "Telugu": "https://meetings.ccbp.in/mid/ai-bootcamp-a3?auto_redirect=1&custom_id=",
+        "Tamil": "https://meetings.ccbp.in/mid/mega-ai-buildathon?auto_redirect=1&custom_id=",
+        "Kannada": "https://meetings.ccbp.in/mid/ai-bootcamp-a2?auto_redirect=1&custom_id="
+      }
     }
   },
   "niatApplication": {
-    "label": "Apply to NIAT",
+    "label": "Apply for the NAT exam",
     "url": "https://apply.niatindia.com/login?application_id=fb15bec2-c075-46ad-a2e9-28156294182c&utm_medium=online-ai-bootcamp-session&utm_source=cba&utm_campaign=assl-cba-application"
   }
 }

@@ -21,7 +21,7 @@ interface Props {
   onRetry: () => void;
 }
 
-function ActionButton({ id, links, lang }: { id: ActionId; links: PublicLinks; lang: string }) {
+function ActionButton({ id, links, lang, day }: { id: ActionId; links: PublicLinks; lang: string; day: string }) {
   const cls =
     "inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 py-2 text-[15px] font-semibold text-white shadow-soft transition-colors hover:bg-brand-dark";
   if (id === "support" && links.supportEmail) {
@@ -32,16 +32,23 @@ function ActionButton({ id, links, lang }: { id: ActionId; links: PublicLinks; l
     );
   }
   if (id === "join_session") {
-    // One link per session language: show the one matching the reply language, or all of them.
-    const all = Object.entries(links.sessions.byLanguage);
-    const match = all.filter(([name]) => name.toLowerCase() === lang.trim().toLowerCase());
+    // Links are grouped by day, then by session language. Show the day the user asked about (or the
+    // only day there is), and within it the language of the reply, or every language if none matches.
+    const days = Object.keys(links.sessions.byDay);
+    const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+    const picked = days.filter((d) => same(d, day));
+    const showDays = picked.length ? picked : days;
     return (
       <>
-        {(match.length ? match : all).map(([name, url]) => (
-          <a key={name} href={url} target="_blank" rel="noopener noreferrer" className={cls}>
-            <LinkIcon width={18} height={18} /> Join the {name} session
-          </a>
-        ))}
+        {showDays.flatMap((d) => {
+          const all = Object.entries(links.sessions.byDay[d]);
+          const match = all.filter(([name]) => same(name, lang));
+          return (match.length ? match : all).map(([name, url]) => (
+            <a key={d + name} href={url} target="_blank" rel="noopener noreferrer" className={cls}>
+              <LinkIcon width={18} height={18} /> Join the {name} session ({d})
+            </a>
+          ));
+        })}
       </>
     );
   }
@@ -132,7 +139,7 @@ function MessageBubbleImpl({ message, links, streaming, isLast, onFeedback, onFo
         {done && message.meta && message.meta.actions.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-2">
             {message.meta.actions.map((id) => (
-              <ActionButton key={id} id={id} links={links} lang={message.meta?.lang ?? ""} />
+              <ActionButton key={id} id={id} links={links} lang={message.meta?.lang ?? ""} day={message.meta?.day ?? ""} />
             ))}
           </div>
         )}
