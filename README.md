@@ -14,7 +14,8 @@ knowledge/                 The bot's only source of facts. Edit these to change 
   02-faqs.md                 The 51 FAQs
   links.json                 Support email, registration link, NIAT application link
 app/
-  page.tsx                   The chat page
+  page.tsx                   Home page: a simple page with the chat widget at the bottom-right
+  chat/page.tsx              The full-page chat with the history sidebar (/chat)
   layout.tsx, globals.css    Font, colours, base styles
   api/chat/route.ts          Chat API: checks the request, rate-limits, streams Claude's reply
 components/

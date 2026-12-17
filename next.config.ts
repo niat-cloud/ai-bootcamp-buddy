@@ -4,7 +4,8 @@ const nextConfig: NextConfig = {
   // The chat API reads the /knowledge folder at run time, so it must be shipped with the function.
   outputFileTracingIncludes: {
     "/api/chat": ["./knowledge/**/*"],
-    "/": ["./knowledge/**/*"],
+    "/chat": ["./knowledge/**/*"],
+    "/embed": ["./knowledge/**/*"],
   },
   // Tailwind CSS v4.
   turbopack: {
