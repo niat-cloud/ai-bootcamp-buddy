@@ -97,7 +97,7 @@ export async function POST(req: Request) {
           // The safety system declined this request. Show the normal fallback instead of a blank reply.
           meta.status = "unanswered";
           meta.followups = [];
-          meta.actions = links.supportEmail ? ["support"] : [];
+          meta.actions = links.supportEmail || links.supportForm.url ? ["support"] : [];
           send({
             t: "delta",
             v: links.supportEmail

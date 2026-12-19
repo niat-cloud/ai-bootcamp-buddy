@@ -242,11 +242,12 @@ export function ChatApp({ links, embed = false }: { links: PublicLinks; embed?: 
         <h1 className="min-w-0 flex-1 truncate text-base font-semibold tracking-tight text-ink sm:text-lg">
           <span className="sm:hidden">NIAT </span>AI Bootcamp Assistant
         </h1>
-        {links.supportEmail && (
+        {(links.supportForm.url || links.supportEmail) && (
           <a
-            href={supportMailto(links.supportEmail)}
+            href={links.supportForm.url || supportMailto(links.supportEmail)}
+            {...(links.supportForm.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             className="flex h-10 shrink-0 items-center gap-2 rounded-xl bg-brand px-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
-            aria-label="Talk to our team by email"
+            aria-label={links.supportForm.url ? "Talk to our team through the support form" : "Talk to our team by email"}
           >
             <MailIcon width={18} height={18} />
             <span className="hidden sm:inline">Talk to our team</span>

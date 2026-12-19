@@ -45,6 +45,7 @@ export function loadLinks(): PublicLinks {
   const reg = (raw.registration ?? {}) as Record<string, unknown>;
   const app = (raw.niatApplication ?? {}) as Record<string, unknown>;
   const web = (raw.website ?? {}) as Record<string, unknown>;
+  const form = (raw.supportForm ?? {}) as Record<string, unknown>;
   const sessions = (raw.sessions ?? {}) as Record<string, unknown>;
   // Only days that have at least one valid link are kept.
   const byDay: Record<string, Record<string, string>> = {};
@@ -58,6 +59,10 @@ export function loadLinks(): PublicLinks {
   const email = clean(process.env.SUPPORT_EMAIL) || clean(raw.supportEmail);
   cachedLinks = {
     supportEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "",
+    supportForm: {
+      label: clean(form.label) || "Open the Bootcamp support form",
+      url: httpUrl(process.env.SUPPORT_FORM_URL) || httpUrl(form.url),
+    },
     registration: {
       label: clean(reg.label) || "Register for the AI Bootcamp",
       url: httpUrl(process.env.REGISTRATION_URL) || httpUrl(reg.url),

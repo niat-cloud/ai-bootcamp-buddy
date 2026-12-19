@@ -1,6 +1,10 @@
 {
   "_help": "Fill these in. Leave a value as an empty string if you don't have it yet: the bot then hides that button and never invents the link.",
   "supportEmail": "",
+  "supportForm": {
+    "label": "Open the Bootcamp support form",
+    "url": "https://docs.google.com/forms/d/e/1FAIpQLScinh-C4uwQDQhvPyKZgI2LisKl6QbiXvNGdc6qfZrKMnFxrw/viewform"
+  },
   "website": {
     "label": "Visit the AI Bootcamp website",
     "url": "https://www.niatindia.com/ai-bootcamp"

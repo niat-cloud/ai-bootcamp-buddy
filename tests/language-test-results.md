@@ -65,249 +65,259 @@
 
 **1. When are the bootcamp sessions?** (English)
 
-The bootcamp sessions are held every week: on **Saturdays at 7:00 PM** and **Sundays at 11:00 AM**. Each session is about 60 to 90 minutes. Timings can differ by language, and the exact time and joining link are shared after you register.
+The bootcamp sessions are held **every week** on **Saturdays at 7:00 PM** and **Sundays at 11:00 AM**. Each session is about 60 to 90 minutes. The exact time can differ by language, and your session time and joining link are shared after you register.
 
 **2. Will I get a certificate after the session?** (English)
 
-Yes. Complete and submit the weekly project to get a certificate. You get a new AI Mastery Certificate for every weekly session you complete.
+Yes. To get a certificate, complete and submit the weekly project from that session.
+You get a new **AI Mastery Certificate** for every weekly session you complete.
 
 **3. Do I need a laptop to join?** (English)
 
-No, you don't need a laptop. A smartphone is enough for both the session and the project. Just tap the joining link at session time to join from your phone.
+No, you don't need a laptop. A smartphone is enough for both the session and the project. You can join from your phone using the joining link you receive after registration.
 
 **4. बूटकैंप कब शुरू होगा?** (Hindi (Devanagari))
 
-बूटकैंप हर हफ्ते होता है: **शनिवार शाम 7:00 बजे** और **रविवार सुबह 11:00 बजे**। समय भाषा के हिसाब से थोड़ा अलग हो सकता है, और रजिस्ट्रेशन के बाद आपको सही समय और जॉइनिंग लिंक मिल जाएगा। शुरुआत की पहली तारीख के बारे में मेरे पास जानकारी नहीं है। Let me check with our team.
+बूटकैंप के सेशन हर हफ्ते होते हैं: **शनिवार शाम 7:00 बजे** और **रविवार सुबह 11:00 बजे**। भाषा के हिसाब से समय थोड़ा अलग हो सकता है, और सही समय रजिस्ट्रेशन के बाद बताया जाता है।
+
+शुरू होने की सटीक तारीख मेरे पास नहीं है। इसके लिए, कृपया नीचे दिए बटन से Bootcamp support form भरें, हमारी टीम आपकी मदद करेगी।
 
 **5. क्या मुझे सर्टिफिकेट मिलेगा?** (Hindi (Devanagari))
 
-हाँ, आपको सर्टिफिकेट मिलेगा। उस हफ्ते का प्रोजेक्ट पूरा करके सबमिट करने पर आपको हर सेशन के लिए एक नया **AI Mastery Certificate** मिलता है। सबमिशन का तरीका सेशन के अंत में मेंटर बताते हैं।
+हाँ, आपको सर्टिफिकेट मिलेगा। हर हफ्ते का प्रोजेक्ट पूरा करके सबमिट करने पर आपको सर्टिफिकेट मिलता है।
+- हर पूरे किए गए साप्ताहिक सेशन के लिए आपको एक नया **AI Mastery Certificate** मिलता है।
+- प्रोजेक्ट सबमिट करने का तरीका सेशन के अंत में मेंटर बताते हैं।
 
 **6. क्या बूटकैंप के लिए कोई फीस देनी होगी?** (Hindi (Devanagari))
 
-नहीं, AI Bootcamp पूरी तरह मुफ़्त है। इसमें जॉइन करने और सेशन में शामिल होने के लिए कोई फीस नहीं है और कोई छिपा हुआ चार्ज भी नहीं है।
+नहीं, AI Bootcamp पूरी तरह से मुफ़्त है। इसमें कोई छिपा हुआ शुल्क (hidden charges) नहीं है, न रजिस्ट्रेशन का और न ही बाद में कुछ देना होता है।
+नीचे दिए बटन से आप रजिस्ट्रेशन कर सकते हैं।
 
 **7. bootcamp kab start hoga?** (Hindi (Romanized))
 
-Bootcamp ki exact start date mere paas abhi nahi hai. Main ye apni team se check karke batata hoon.
-
-Sessions har hafte hote hain: **Saturday ko 7:00 PM** aur **Sunday ko 11:00 AM**. Timing language ke hisaab se thodi alag ho sakti hai. Register karne ke baad aapko exact time aur joining link mil jayega.
+Bootcamp sessions har hafte hote hain: Saturday ko **7:00 PM** aur Sunday ko **11:00 AM** par. Timings session ki language ke hisaab se alag ho sakti hain.
+Pehli session ki exact date mere paas nahi hai. Iske liye neeche diye button se Bootcamp support form bhariye, aur hamari team aapki madad karegi.
 
 **8. kya mujhe certificate milega?** (Hindi (Romanized))
 
-Haan, aapko certificate milega. Har hafte ka weekly project complete karke submit karne par aapko ek naya **AI Mastery Certificate** milta hai, jo us session ko poora karne ka certificate hai.
+Haan, aapko certificate milega. Har hafte ka session complete karke uska project submit karne par aapko ek naya **AI Mastery Certificate** milega.
 
 **9. kya laptop zaroori hai ya phone se ho jayega?** (Hindi (Romanized))
 
-Laptop ki zaroorat nahi hai. Phone se session bhi ho jayega aur project bhi ban jayega.
+Laptop zaroori nahi hai. Aap sirf smartphone se session bhi attend kar sakte hain aur project bhi bana sakte hain.
 
 **10. बूटकॅम्प कधी सुरू होणार आहे?** (Marathi (Devanagari))
 
-सेशन दर आठवड्याला होतात: शनिवारी **संध्याकाळी 7:00 PM** आणि रविवारी **सकाळी 11:00 AM**. भाषेनुसार वेळ थोडी बदलू शकते. नेमकी वेळ आणि जॉइनिंग लिंक नोंदणी केल्यानंतर दिली जाते. बूटकॅम्प सुरू होण्याची नेमकी तारीख माझ्याकडे नाही, त्यासाठी आमच्या टीमशी तपासून पाहतो.
+बूटकॅम्पची सत्रे दर आठवड्याला होतात: **शनिवारी संध्याकाळी 7:00** आणि **रविवारी सकाळी 11:00**. भाषेनुसार वेळ थोडी वेगळी असू शकते, आणि नेमकी वेळ व जॉइनिंग लिंक नोंदणी केल्यानंतर दिली जाते.
+
+सुरू होण्याची नेमकी तारीख माझ्याकडे उपलब्ध नाही. यासाठी कृपया खाली दिलेल्या बटणाद्वारे Bootcamp support form भरा, आमची टीम तुमची मदत करेल.
 
 **11. मला सर्टिफिकेट मिळेल का?** (Marathi (Devanagari))
 
-हो, तुम्हाला सर्टिफिकेट मिळेल. त्या आठवड्याचा प्रोजेक्ट पूर्ण करून सबमिट केल्यावर सर्टिफिकेट मिळते.
-तुम्ही प्रत्येक आठवड्याचे सेशन पूर्ण केल्यास प्रत्येकासाठी एक नवीन **AI Mastery Certificate** मिळेल.
+होय, तुम्हाला सर्टिफिकेट मिळेल. दर आठवड्याचा प्रोजेक्ट पूर्ण करून सबमिट केल्यास तुम्हाला **AI Mastery Certificate** मिळेल. तुम्ही पूर्ण केलेल्या प्रत्येक साप्ताहिक सेशनसाठी नवीन सर्टिफिकेट मिळते. प्रोजेक्ट कसा सबमिट करायचा, हे मेंटर्स सेशनच्या शेवटी सांगतात.
 
 **12. बूटकॅम्पसाठी काही फी भरावी लागते का?** (Marathi (Devanagari))
 
-नाही, AI Bootcamp पूर्णपणे मोफत आहे. यात कोणतेही छुपे शुल्क नाही. कोणी पैसे, बँक तपशील किंवा UPI माहिती मागितली, तर देऊ नका.
+नाही, AI Bootcamp पूर्णपणे मोफत आहे. यात सहभागी होण्यासाठी कोणतीही नोंदणी फी नाही आणि कोणताही छुपा खर्च नाही.
 
 **13. bootcamp kadhi suru honar aahe?** (Marathi (Romanized))
 
-Bootcamp cha pahila session kadhi honar he mala nakki mahit nahi. Mi amchya team kadun tapasun sangto.
-
-Sessions dar aathavdyala hotat:
-- **Shanivaar sandhyakali 7:00 PM**
-- **Ravivaar sakali 11:00 AM**
-
-Vel bhashenusar thodi badalu shakte. Nemki vel ani joining link registration nantar milel.
+Bootcamp sessions dar aathavdyala astat: **Shaniwari sandhyakali 7:00 PM** aani **Ravivari sakali 11:00 AM**. Sessionchi nemki vel bhashene vegli asu shakte, aani ti registration nantar sangitli jaate.
+Suru honyachi nemki tarikh mala ya chatmadhye mahit nahi. Yasathi, kripaya khali dilelya button vaapru Bootcamp support form bhara, aani amchi team tumhala madat karel. Registrationsathi suddha khali dilela button vaapra.
 
 **14. mala certificate milel ka?** (Marathi (Romanized))
 
-Ho, tumhala certificate milel. Dar aathavdyala session purn karun tyacha project submit kelat, tar tumhala **AI Mastery Certificate** milel.
+Ho, tumhala certificate milel. Dar aathavdyala project purna karun submit kela ki tumhala AI Mastery Certificate milte.
+Pratyek purna zalelya weekly session sathi ek navin certificate milte.
 
 **15. laptop lagel ka, ki phone var pan chalel?** (Marathi (Romanized))
 
-Laptop lagat nahi. Phone pure aahe. Session aani project dononhi phone var karta yetat.
+Laptop lagnar nahi. Phone var pan bootcamp chalel. Session ani project dono sathi smartphone pure aahe.
 
 **16. బూట్‌క్యాంప్ ఎప్పుడు మొదలవుతుంది?** (Telugu (Telugu script))
 
-బూట్‌క్యాంప్ సెషన్లు ప్రతి వారం జరుగుతాయి: **శనివారం రాత్రి 7:00 PM** మరియు **ఆదివారం ఉదయం 11:00 AM**. సమయాలు భాషను బట్టి మారవచ్చు. మీ సెషన్ ఖచ్చితమైన సమయం మరియు జాయినింగ్ లింక్ రిజిస్ట్రేషన్ తర్వాత ఇవ్వబడతాయి.
+బూట్‌క్యాంప్ సెషన్లు ప్రతి వారం జరుగుతాయి: **శనివారం సాయంత్రం 7:00** మరియు **ఆదివారం ఉదయం 11:00**. భాషను బట్టి సమయం మారవచ్చు. కచ్చితమైన సమయం మరియు జాయినింగ్ లింక్ రిజిస్ట్రేషన్ తర్వాత ఇస్తారు.
 
-మొదటి సెషన్ ఏ తేదీన మొదలవుతుందో నాకు ఇక్కడ సమాచారం లేదు. మా బృందంతో తనిఖీ చేసి చెబుతాను.
+ప్రారంభ తేదీ గురించి నా దగ్గర సమాచారం లేదు. దీని కోసం, కింద ఉన్న బటన్ ఉపయోగించి Bootcamp support ఫారమ్ నింపండి, మా టీమ్ మీకు సహాయం చేస్తుంది.
 
 **17. నాకు సర్టిఫికెట్ వస్తుందా?** (Telugu (Telugu script))
 
-అవును, మీరు ప్రతి వారం ప్రాజెక్ట్‌ను పూర్తి చేసి సమర్పిస్తే సర్టిఫికెట్ వస్తుంది. మీరు పూర్తి చేసిన ప్రతి వారపు సెషన్‌కు కొత్త **AI Mastery Certificate** ఇస్తారు.
+అవును. ప్రతి వారం ప్రాజెక్ట్ పూర్తి చేసి సబ్మిట్ చేస్తే సర్టిఫికెట్ వస్తుంది. మీరు పూర్తి చేసిన ప్రతి వారపు సెషన్‌కు ఒక కొత్త **AI Mastery Certificate** ఇస్తారు.
 
 **18. బూట్‌క్యాంప్‌కి ఫీజు ఏమైనా కట్టాలా?** (Telugu (Telugu script))
 
-Lేదు, AI Bootcamp పూర్తిగా ఉచితం. రిజిస్ట్రేషన్ ఫీజు లేదు, దాచిన ఛార్జీలు కూడా లేవు. ఎవరైనా డబ్బు చెల్లించమని అడిగితే నమ్మవద్దు.
+లేదు, AI Bootcamp పూర్తిగా ఉచితం. ఎలాంటి దాచిన ఛార్జీలు కూడా లేవు.
 
 **19. bootcamp eppudu start avtundi?** (Telugu (Romanized))
 
-Bootcamp sessions prathi vaaram untayi: **Saturday 7:00 PM** mariyu **Sunday 11:00 AM**. Mee first session eppudu untundo ani naaku ippudu telidu. Maa team tho check chesi cheptanu. Register cheste session time mariyu joining link vastayi.
+Bootcamp sessions prathi vaaram untayi: **Saturday 7:00 PM** mariyu **Sunday 11:00 AM**. Mee language ki exact time mariyu joining link registration tarvatha istaamu.
+Specific start date gurinchi naaku information ledu. Daani kosam, kindi unna support button tap chesi Bootcamp support form nimpandi, mana team meeku sahayam chestundi.
 
 **20. naaku certificate vastunda?** (Telugu (Romanized))
 
-Avunu, weekly project complete chesi submit chesthe certificate vastundi. Prathi week session complete chesina tharvatha oka kotha **AI Mastery Certificate** untundi.
+Avunu, certificate vastundi. Prathi vaaram session lo ichhe project complete chesi submit chesthe mee ki **AI Mastery Certificate** vastundi. Prathi weekly session complete chesinappudu kotha certificate vasthundi.
 
 **21. laptop kavala leka phone saripotunda?** (Telugu (Romanized))
 
-Laptop kavalsina avasaram ledu. Smartphone saripotundi, session ki kuda project cheyadaniki kuda.
+Laptop avasaram ledu. Smartphone saripotundi, session ki kuda, project cheyadaniki kuda. Wi-Fi leka stable mobile data untey chalu.
 
 **22. பூட்கேம்ப் எப்போது தொடங்கும்?** (Tamil (Tamil script))
 
-AI Bootcamp அமர்வுகள் ஒவ்வொரு வாரமும் நடக்கும்: **Saturday 7:00 PM** மற்றும் **Sunday 11:00 AM**. தொடக்க தேதி பற்றி எனக்கு தகவல் இல்லை. எங்கள் குழுவிடம் சரிபார்த்துச் சொல்கிறேன். பதிவு செய்த பிறகு உங்கள் அமர்வு நேரமும் joining link-உம் கிடைக்கும்.
+AI Bootcamp sessions ஒவ்வொரு வாரமும் நடக்கும்: **சனிக்கிழமை மாலை 7:00 மணி** மற்றும் **ஞாயிற்றுக்கிழமை காலை 11:00 மணி**. மொழிக்கு ஏற்ப நேரம் மாறலாம். உங்கள் சரியான நேரமும் joining link-உம் பதிவு செய்த பிறகு கொடுக்கப்படும்.
+
+குறிப்பிட்ட தொடக்க தேதி பற்றிய தகவல் என்னிடம் இல்லை. இதற்கு, கீழே உள்ள பொத்தானைப் பயன்படுத்தி Bootcamp support form-ஐ நிரப்புங்கள், எங்கள் குழு உங்களுக்கு உதவும்.
 
 **23. எனக்கு சான்றிதழ் கிடைக்குமா?** (Tamil (Tamil script))
 
-ஆம். அந்த வாரத்தின் project-ஐ முழுமையாக முடித்து submit செய்தால் சான்றிதழ் கிடைக்கும். நீங்கள் முடிக்கும் ஒவ்வொரு வார session-க்கும் புதிய **AI Mastery Certificate** கிடைக்கும்.
+ஆம், சான்றிதழ் கிடைக்கும். ஒவ்வொரு வார session-ஐயும் முடித்து, அந்த வாரத்தின் project-ஐ சமர்ப்பித்தால் **AI Mastery Certificate** கிடைக்கும்.
+ஒவ்வொரு முடிக்கப்பட்ட வார session-க்கும் ஒரு புதிய சான்றிதழ் கிடைக்கும்.
 
 **24. பூட்கேம்புக்கு கட்டணம் ஏதாவது கட்ட வேண்டுமா?** (Tamil (Tamil script))
 
-இல்லை, AI Bootcamp முற்றிலும் இலவசம். பதிவு செய்வதற்கோ, sessions-இல் கலந்துகொள்வதற்கோ எந்த கட்டணமும் கிடையாது, மறைமுக கட்டணங்களும் இல்லை.
+இல்லை, AI Bootcamp முற்றிலும் இலவசம். பதிவு செய்வதற்கோ அமர்வில் கலந்துகொள்வதற்கோ எந்தக் கட்டணமும் இல்லை, மறைமுகக் கட்டணமும் இல்லை.
+யாராவது பணம் கட்டச் சொன்னால் பணம் செலுத்த வேண்டாம். சந்தேகம் இருந்தால் கீழே உள்ள பொத்தானைப் பயன்படுத்தி ஆதரவு படிவத்தை நிரப்புங்கள்.
 
 **25. bootcamp eppo start aagum?** (Tamil (Romanized))
 
-Bootcamp sessions ovvoru vaaramum nadakkum: **Saturday 7:00 PM** and **Sunday 11:00 AM**. Language-ku etha maari timing maaralam, so unga session-oda exact time and joining link register panna piragu theriyum.
+Bootcamp sessions ovvoru vaaramum nadakkum: **Saturday 7:00 PM** and **Sunday 11:00 AM**. Language-ku etha timing maaridum, exact time and joining link registration aana piragu kidaikkum. Kela irukkura button-la register pannunga.
 
 **26. enakku certificate kidaikkuma?** (Tamil (Romanized))
 
-Ama, weekly project-a complete pannி submit pannaa certificate kidaikkum. Ovvoru vaara session-um mudichaa oru pudhu **AI Mastery Certificate** kidaikkum.
+Aamam, certificate kidaikkum. Ovvoru vaara session mudinchathum, antha vaara project-ai complete panni submit pannina, **AI Mastery Certificate** kidaikkum. Session-la mentors project submit panra step-ai solluvaanga.
 
 **27. laptop venuma illa phone podhuma?** (Tamil (Romanized))
 
-Laptop venaam. Phone podhum. Session-um project-um smartphone-le panna mudiyum.
+Laptop venda. Phone podhum. AI Bootcamp session-kum project-kum smartphone-ae podhum, laptop-ku avasiyam illai.
 
 **28. ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಯಾವಾಗ ಶುರುವಾಗುತ್ತದೆ?** (Kannada (Kannada script))
 
-ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಸೆಷನ್‌ಗಳು ಪ್ರತಿ ವಾರ ನಡೆಯುತ್ತವೆ:
-- **ಶನಿವಾರ ಸಂಜೆ 7:00 PM**
-- **ಭಾನುವಾರ ಬೆಳಿಗ್ಗೆ 11:00 AM**
+ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಸೆಷನ್‌ಗಳು ಪ್ರತಿ ವಾರ ನಡೆಯುತ್ತವೆ: **ಶನಿವಾರ ಸಂಜೆ 7:00 PM** ಮತ್ತು **ಭಾನುವಾರ ಬೆಳಿಗ್ಗೆ 11:00 AM**. ಭಾಷೆಯನ್ನು ಅವಲಂಬಿಸಿ ಸಮಯ ಬದಲಾಗಬಹುದು. ನಿಖರ ಸಮಯ ಮತ್ತು ಜಾಯಿನಿಂಗ್ ಲಿಂಕ್ ನೋಂದಣಿ ನಂತರ ಸಿಗುತ್ತದೆ.
 
-ಭಾಷೆಯನ್ನು ಅವಲಂಬಿಸಿ ಸಮಯ ಬದಲಾಗಬಹುದು. ನಿಮ್ಮ ಸೆಷನ್‌ನ ನಿಖರ ಸಮಯ ಮತ್ತು ಜಾಯಿನಿಂಗ್ ಲಿಂಕ್ ನೋಂದಣಿ ನಂತರ ಸಿಗುತ್ತದೆ. ಮೊದಲ ಸೆಷನ್ ದಿನಾಂಕದ ಬಗ್ಗೆ ನನ್ನ ಬಳಿ ಮಾಹಿತಿ ಇಲ್ಲ. Let me check with our team.
+ಬೂಟ್‌ಕ್ಯಾಂಪ್ ಆರಂಭದ ನಿರ್ದಿಷ್ಟ ದಿನಾಂಕದ ಮಾಹಿತಿ ನನ್ನ ಬಳಿ ಇಲ್ಲ. ಇದಕ್ಕಾಗಿ ದಯವಿಟ್ಟು ಕೆಳಗಿನ ಬಟನ್ ಬಳಸಿ Bootcamp support form ಭರ್ತಿ ಮಾಡಿ, ನಮ್ಮ ತಂಡ ನಿಮಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ.
 
 **29. ನನಗೆ ಸರ್ಟಿಫಿಕೇಟ್ ಸಿಗುತ್ತದೆಯೇ?** (Kannada (Kannada script))
 
-ಹೌದು, ನಿಮಗೆ ಸರ್ಟಿಫಿಕೇಟ್ ಸಿಗುತ್ತದೆ. ಪ್ರತಿ ವಾರದ ಪ್ರಾಜೆಕ್ಟ್ ಪೂರ್ಣಗೊಳಿಸಿ ಸಲ್ಲಿಸಿದರೆ, ನೀವು ಪೂರ್ಣಗೊಳಿಸುವ ಪ್ರತಿ ವಾರದ ಸೆಷನ್‌ಗೆ ಹೊಸ **AI Mastery Certificate** ಸಿಗುತ್ತದೆ.
-ಪ್ರಾಜೆಕ್ಟ್ ಸಲ್ಲಿಸುವ ಹಂತಗಳನ್ನು ಸೆಷನ್ ಕೊನೆಯಲ್ಲಿ ಮೆಂಟರ್‌ಗಳು ಹಂಚಿಕೊಳ್ಳುತ್ತಾರೆ.
+ಹೌದು, ನಿಮಗೆ ಸರ್ಟಿಫಿಕೇಟ್ ಸಿಗುತ್ತದೆ. ಪ್ರತಿ ವಾರದ ಪ್ರಾಜೆಕ್ಟ್ ಪೂರ್ಣಗೊಳಿಸಿ ಸಲ್ಲಿಸಿದರೆ ಸರ್ಟಿಫಿಕೇಟ್ ಸಿಗುತ್ತದೆ.
+ನೀವು ಪೂರ್ಣಗೊಳಿಸುವ ಪ್ರತಿ ವಾರದ ಸೆಷನ್‌ಗೆ ಒಂದು ಹೊಸ **AI Mastery Certificate** ಸಿಗುತ್ತದೆ.
 
 **30. ಬೂಟ್‌ಕ್ಯಾಂಪ್‌ಗೆ ಏನಾದರೂ ಫೀಸ್ ಕಟ್ಟಬೇಕಾ?** (Kannada (Kannada script))
 
-ಇಲ್ಲ, NIAT AI Bootcamp ಸಂಪೂರ್ಣವಾಗಿ ಉಚಿತ. ಯಾವುದೇ ಗುಪ್ತ ಶುಲ್ಕ (hidden charges) ಇಲ್ಲ. ಯಾರಾದರೂ ಶುಲ್ಕ ಕೇಳಿದರೆ, ಹಣ ಅಥವಾ ಬ್ಯಾಂಕ್/UPI ವಿವರ ಕೊಡಬೇಡಿ.
+ಇಲ್ಲ, AI Bootcamp ಸಂಪೂರ್ಣವಾಗಿ ಉಚಿತ. ಸೇರಲು ಮತ್ತು ಸೆಷನ್‌ಗಳಿಗೆ ಹಾಜರಾಗಲು ಯಾವುದೇ ಶುಲ್ಕ ಇಲ್ಲ, ಯಾವುದೇ ಗುಪ್ತ ಶುಲ್ಕವೂ ಇಲ್ಲ. ಯಾರಾದರೂ ಹಣ ಕೇಳಿದರೆ ಕೊಡಬೇಡಿ.
 
 **31. bootcamp yavaga start agutte?** (Kannada (Romanized))
 
-Bootcamp sessions prathi vaara nadeyuttave: **Shanivara saanje 7:00** mattu **Bhanuvara belagge 11:00**. Nimma bhashege sariyada samaya mattu joining link register maadida mele nimage sigutte. Modala session yaavaga aaguttade endu nanage nirdishta dinaanka illa. Let me check with our team.
+Bootcamp sessions prati vaara irutte: **Shanivara 7:00 PM** mattu **Bhanuvara 11:00 AM**. Bhashegoo anusaara samaya bekaguttade, nijavada samaya mattu joining link nondaniyinda nimage sigutte.
+Modla yaava dinadinda start aaguttade endu nanage maahiti illa. Idakkagi, dayavittu kelagina button bali Bootcamp support form bharisi, nam team nimage sahaya maaduttade.
 
 **32. nanage certificate sigutta?** (Kannada (Romanized))
 
-Haudu, nimage certificate sigutte. Prati vaara session mugisi, adara project submit maadidare, nimage **AI Mastery Certificate** sigutte.
+Haudu, nimage certificate sigutte. Prati vaarada session ondu AI Mastery Certificate tarutte. Adakke session pūrtiyaagi, adara project submit maadabeku.
 
 **33. laptop beka athava phone saaka?** (Kannada (Romanized))
 
-Smartphone saaku, laptop beka illa. Session mattu project ella phone nalli maadabahudu.
+Laptop beda. Session mattu project ge smartphone saaku.
 
 **34. ബൂട്ട്ക്യാമ്പ് എപ്പോഴാണ് തുടങ്ങുന്നത്?** (Malayalam (Malayalam script))
 
-ബൂട്ട്ക്യാമ്പ് സെഷനുകൾ എല്ലാ ആഴ്ചയും നടക്കുന്നു: ശനിയാഴ്ച **7:00 PM**ും ഞായറാഴ്ച **11:00 AM**ും. ഭാഷ അനുസരിച്ച് സമയം മാറാം. ആദ്യ സെഷന്റെ കൃത്യമായ തീയതി എനിക്ക് അറിയില്ല. ഞങ്ങളുടെ ടീമിനോട് ഒന്ന് ചോദിച്ചു നോക്കാം.
+ബൂട്ട്ക്യാമ്പ് സെഷനുകൾ എല്ലാ ആഴ്ചയും നടക്കും:
+- ശനിയാഴ്ച **വൈകുന്നേരം 7:00 PM**
+- ഞായറാഴ്ച **രാവിലെ 11:00 AM**
 
-രജിസ്റ്റർ ചെയ്താൽ നിങ്ങളുടെ സെഷൻ സമയവും ജോയിനിംഗ് ലിങ്കും ലഭിക്കും.
+ഭാഷ അനുസരിച്ച് സമയം മാറാം. കൃത്യ സമയവും ജോയിനിംഗ് ലിങ്കും രജിസ്ട്രേഷന് ശേഷം ലഭിക്കും.
+
+ആദ്യ സെഷൻ ഏത് തീയതിയിലാണ് തുടങ്ങുന്നത് എന്ന വിവരം എന്റെ കൈവശമില്ല. ഇതിന്, താഴെയുള്ള ബട്ടൺ ഉപയോഗിച്ച് Bootcamp support form പൂരിപ്പിക്കുക. ഞങ്ങളുടെ ടീം നിങ്ങളെ സഹായിക്കും.
 
 **35. എനിക്ക് സർട്ടിഫിക്കറ്റ് കിട്ടുമോ?** (Malayalam (Malayalam script))
 
-അതെ. ഓരോ ആഴ്ചയിലെയും പ്രോജക്റ്റ് പൂർത്തിയാക്കി സമർപ്പിച്ചാൽ സർട്ടിഫിക്കറ്റ് ലഭിക്കും. നിങ്ങൾ പൂർത്തിയാക്കുന്ന ഓരോ ആഴ്ചത്തെ സെഷനും ഒരു പുതിയ **AI Mastery Certificate** ലഭിക്കും.
+അതെ, ലഭിക്കും. ഓരോ ആഴ്ചത്തെയും session പൂർത്തിയാക്കി, ആ ആഴ്ചത്തെ project submit ചെയ്താൽ certificate ലഭിക്കും.
+പൂർത്തിയാക്കുന്ന ഓരോ ആഴ്ചത്തെ session നും ഒരു പുതിയ **AI Mastery Certificate** ലഭിക്കും.
+Submission task and steps session അവസാനം mentors പറഞ്ഞുതരും.
 
 **36. ബൂട്ട്ക്യാമ്പിന് എന്തെങ്കിലും ഫീസ് അടയ്ക്കണോ?** (Malayalam (Malayalam script))
 
-ഇല്ല, AI Bootcamp പൂർണ്ണമായും സൗജന്യമാണ്. ചേരാനും പങ്കെടുക്കാനും ഒരു ഫീസും നൽകേണ്ടതില്ല, ഒളിഞ്ഞിരിക്കുന്ന ചാർജുകളും ഇല്ല.
-ആരെങ്കിലും ബൂട്ട്ക്യാമ്പിന് പണം ആവശ്യപ്പെട്ടാൽ വിശ്വസിക്കരുത്. പണം, ബാങ്ക് വിവരങ്ങൾ, UPI ID അല്ലെങ്കിൽ OTP ഒന്നും ആർക്കും നൽകരുത്.
+ഇല്ല, NIAT AI Bootcamp പൂർണ്ണമായും സൗജന്യമാണ്. രജിസ്ട്രേഷനോ സെഷനിൽ പങ്കെടുക്കുന്നതിനോ ഒരു രൂപയും നൽകേണ്ടതില്ല, ഒളിഞ്ഞിരിക്കുന്ന ചാർജുകളും ഇല്ല.
+
+ബൂട്ട്ക്യാമ്പിന്റെ പേരിൽ ആരെങ്കിലും പണമോ ബാങ്ക്, കാർഡ് വിവരങ്ങളോ OTP യോ ആവശ്യപ്പെട്ടാൽ നൽകരുത്.
 
 **37. bootcamp eppol thudangum?** (Malayalam (Romanized))
 
-Bootcamp sessions ella aazhchayum undu: **Shanilaazhcha 7:00 PM**, **Njaayaraazhcha 11:00 AM**. Samayam bhashaykku anusarichu maaraam, kooduthal vivarangal registration kazhinjaal kittum.
-
-Bootcamp thudangunna theeyathi enikku ariyilla. Njan team-umayi check cheythu parayaam.
+Bootcamp sessions ella aazhchayum undu: Shanivaazhcha **raathri 7:00 PM**, Njaayarazhcha **raavile 11:00 AM**. Bhashaykkanusaricch samayam vyathyasthamaakaam. Ningalude session-inte kruthyamaaya samayavum joining link registration kazhinjaal kittum.
+Thudangunna kruthyamaaya thiyyathi ariyaan, thazhe kaanunna button upayogichu Bootcamp support form poorthiyaakkuka. Team sahaayikkum.
 
 **38. enikku certificate kittumo?** (Malayalam (Romanized))
 
-Ye, certificate kittum. Oro aazhchayile session complete cheythu, aa aazhchayile project submit cheythaal AI Mastery Certificate kittum. Oro session-inum puthiya certificate aanu.
+Athe, certificate kittum. Oro aazhchayile session kazhinjittum, aa aazhchayile project complete cheythu submit cheythaal, AI Mastery Certificate kittum. Session kazhinjaal mentors project submit cheyyunnathinte steps parayum.
 
 **39. laptop veno atho phone mathiyo?** (Malayalam (Romanized))
 
-Phone mathi, laptop venam ennilla. Session-um project-um smartphone-il cheyyam.
+Phone mathi. Laptop venam ennilla. Session-um projectum smartphone-il cheyyam.
 
 **40. ¿Cuándo son las sesiones del bootcamp?** (Spanish)
 
-Las sesiones del bootcamp son en vivo y en línea, todas las semanas:
-- **Sábados a las 7:00 PM**
-- **Domingos a las 11:00 AM**
-
-Los horarios pueden variar según el idioma. El horario exacto y el enlace para unirte se comparten después de registrarte.
+Las sesiones son **todas las semanas**: los **sábados a las 7:00 PM** y los **domingos a las 11:00 AM**. El horario puede cambiar según el idioma de la sesión. El horario exacto y el enlace para unirse se envían después de registrarte.
 
 **41. ¿Voy a recibir un certificado?** (Spanish)
 
-Sí. Para obtener el certificado, completa y envía el proyecto semanal. Recibirás un nuevo **AI Mastery Certificate** por cada sesión semanal que completes.
+Sí. Para recibir el certificado, debes completar y enviar el proyecto semanal. Por cada sesión semanal que completes, recibes un nuevo **AI Mastery Certificate**.
 
 **42. ¿El bootcamp es gratis?** (Spanish)
 
-Sí, el AI Bootcamp es completamente gratis. Para unirte y asistir no hay cargos ocultos, y nunca debes pagar por el bootcamp.
+Sí, el AI Bootcamp es completamente gratis para unirte y asistir. No tiene cargos ocultos.
 
 **43. Bro certificate milega kya after completing the project?** (Hinglish (mixed))
 
-Haan, bro. Weekly project complete karke submit karoge, to certificate milega. Har completed weekly session ke liye ek naya **AI Mastery Certificate** milta hai.
+Haan, project complete karke submit karne par certificate milta hai. Har hafte ke session ke liye ek naya **AI Mastery Certificate** milta hai.
+Submission ka task aur steps session ke end mein mentors batate hain.
 
 **44. Sessions ka timing kya hai, weekend pe hi hote hain kya?** (Hinglish (mixed))
 
-Haan, sessions weekend pe hi hote hain. Har hafte **Saturday ko 7:00 PM** aur **Sunday ko 11:00 AM** par hote hain.
-
-Timing language ke hisaab se thoda alag ho sakta hai, isliye aapke session ka exact time aur joining link registration ke baad milega.
+Haan, sessions weekend pe hi hote hain. Har hafte **Saturday ko 7:00 PM** aur **Sunday ko 11:00 AM** par session hota hai.
+Har session lagbhag 60 se 90 minute ka hota hai. Alag-alag language ke sessions ka time thoda alag ho sakta hai, isliye exact time registration ke baad bataya jata hai.
 
 **45. Mere parents bhi session join kar sakte hain kya?** (Hinglish (mixed))
 
-Haan, parents bhi session mein apne bachche ke saath join kar sakte hain. Bahut se parents ko study planning aur future careers mein AI ka role wala hissa kaafi useful lagta hai.
+Haan, parents bhi session mein saath join kar sakte hain. Kai parents ko study planning aur future careers mein AI ka role wala hissa kaafi useful lagta hai.
 
 **46. Session miss pannitta enna aagum, next week join pannalama?** (Tanglish (mixed))
 
-Paravaillai! Ovvoru vaara session-um thani, so session-ai miss pannaalum adutha vaara session-la join pannalam. Mudinthaal, session start aagum podhe join pannunga, project demo adhilthaan nadakkum.
+Parava illa. Ovvoru session-um thaniyaa irukkum, so neenga session miss pannaalum adutha vaaram join pannalam. Adutha session-la pudhu AI skill and pudhu project irukkum.
+Join panna munnadi register pannanum. Register pannina piragu thaan joining link varum. Mudinja varaikkum aarambathilirundhe join pannunga.
 
 **47. Project submit cheyadam difficult ah? Beginners ki easy ga untunda?** (Tenglish (mixed))
 
-Ledu, projects beginners kosame design chesaru. Mentors live demo chesi step by step guide chestaru, kabatti coding gaani AI knowledge gaani avasaram ledu. Submission task and steps session chivarilo mentors share chestaru.
+Ledu, projects beginners kosam design chesaru, kabatti difficult ga undavu.
+- Mentors live demo chesi step by step guide chestaru.
+- Meeku AI background or coding skills avasaram ledu.
+- Submission task and steps session chivarlo mentors share chestaru.
 
 **48. Project ge yaava tools use madbeku? Coding gottirbeka?** (Kanglish (mixed))
 
-Bootcamp nalli ChatGPT, Lovable AI, Gamma, Ideogram mattu Gemini nanthaada **beginner-friendly tools** use maaduttare. Tools prati vaarada project prakaara badalaaguttave.
-
-**Coding gottirbeka illa.** Idu no-code AI tools bagge, mentors live demo tOrisi hejje hejjeyagi maargadarshana maaduttare.
+Coding gottirbeku illa. Bootcamp beginners ge ide, no-code AI tools baLasthare. Bahala tools ChatGPT, Lovable AI, Gamma, Ideogram, Gemini. Tools prathi vaara project pramaana badalaagutte, hagaagi session nalli ella tools hegiddu helthare.
 
 **49. বুটক্যাম্প কি ফ্রি?** (Other: Bengali)
 
-এটি সম্পূর্ণ বিনামূল্যে। জয়েন করতে বা সেশনে অংশ নিতে কোনো ফি লাগে না এবং কোনো লুকানো চার্জও নেই।
+হ্যাঁ, AI Bootcamp সম্পূর্ণ বিনামূল্যে। এতে যোগ দিতে বা সেশনে অংশ নিতে কোনো টাকা লাগে না, এবং কোনো লুকানো চার্জও নেই।
 
 **50. શું મને સર્ટિફિકેટ મળશે?** (Other: Gujarati)
 
-હા, તમને સર્ટિફિકેટ મળશે. દર અઠવાડિયાનું સેશન પૂરું કરીને તે અઠવાડિયાનો પ્રોજેક્ટ સબમિટ કરો, એટલે તમને **AI Mastery Certificate** મળશે. દરેક પૂર્ણ થયેલા સાપ્તાહિક સેશન માટે નવું સર્ટિફિકેટ મળે છે.
+હા, દર અઠવાડિયાનો પ્રોજેક્ટ પૂરો કરીને સબમિટ કરો, તો તમને સર્ટિફિકેટ મળે છે. દર અઠવાડિયાનું સેશન પૂરું કરવા પર તમને નવું **AI Mastery Certificate** મળે છે.
 
 **51. Est-ce que le bootcamp est gratuit ?** (Other: French)
 
-Oui, le **AI Bootcamp est totalement gratuit** pour s'inscrire et assister aux sessions. Il n'y a aucun frais caché. Si quelqu'un vous demande de payer pour le bootcamp, ne versez rien.
+Oui, le AI Bootcamp est **totalement gratuit**, avec aucun frais cachés. Vous pouvez vous inscrire avec le bouton ci-dessous.
 
 **52. సెషన్ ఎంతసేపు ఉంటుంది?** (Mid-chat switch (English → Telugu))
 
-సెషన్ సుమారు **60 నుండి 90 నిమిషాలు** ఉంటుంది. అందులో ప్రాజెక్ట్ తయారీ భాగం సుమారు 20 నుండి 40 నిమిషాలు ఉంటుంది.
+ప్రతి సెషన్ సుమారు **60 నుండి 90 నిమిషాలు** ఉంటుంది. అందులో ప్రాజెక్ట్ తయారీ భాగం సుమారు 20 నుండి 40 నిమిషాలు ఉంటుంది.
 
 **53. सेशन किती वेळ असतो?** (Mid-chat switch (Hindi → Marathi))
 
-प्रत्येक सेशन साधारण **60 ते 90 मिनिटांचा** असतो. त्यातला प्रोजेक्ट बनवण्याचा भाग साधारण 20 ते 40 मिनिटांचा असतो.
+प्रत्येक सेशन सुमारे **60 ते 90 मिनिटांचा** असतो. त्यातील प्रोजेक्ट बनवण्याचा भाग सुमारे 20 ते 40 मिनिटांचा असतो.
 
 **54. Which AI tools will I use?** (Mid-chat switch (Romanized Hindi → English))
 
-You will use beginner-friendly AI tools such as ChatGPT, Lovable AI, Gamma, Ideogram and Gemini. The tools change with each week's project.
+You will use beginner-friendly AI tools such as ChatGPT, Lovable AI, Gamma, Ideogram and Gemini. The tools change with each week's project, so you learn a new set as you go.
 
 **55. ok** (Short message keeps the language)
 
-Sare! Mee registration gurinchi, joining link gurinchi, leda bootcamp gurinchi emaina telusukovali anukunte adagandi.
+Sare! Inka em telusukovali anukunte adagandi.

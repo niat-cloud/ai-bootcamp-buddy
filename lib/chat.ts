@@ -1,7 +1,7 @@
 // Server-only: builds the Claude request and reads the META block out of the reply.
 import Anthropic from "@anthropic-ai/sdk";
 import { loadKnowledgeText, loadLinks } from "./knowledge";
-import { buildInstructions, buildKnowledgeBlock, META_MARKER } from "./prompt";
+import { buildInstructions, buildKnowledgeBlock, META_MARKER, REPLY_MARKER } from "./prompt";
 import { LIMITS, type ActionId, type AttachmentPayload, type PublicLinks, type ReplyMeta, type ReplyStatus } from "./types";
 
 export const DEFAULT_MODEL = "claude-haiku-5-5";
@@ -95,13 +95,14 @@ export function parseMeta(raw: string, links: PublicLinks = loadLinks()): ReplyM
     if (typeof j.script === "string") meta.script = j.script.slice(0, 40);
     meta.mixed = j.mixed === true;
     if (typeof j.day === "string") meta.day = j.day.slice(0, 20);
+    if (typeof j.sessionLang === "string") meta.sessionLang = j.sessionLang.slice(0, 40);
     if (STATUSES.includes(j.status as ReplyStatus)) meta.status = j.status as ReplyStatus;
     if (Array.isArray(j.actions)) meta.actions = j.actions.filter((a): a is ActionId => typeof a === "string") as ActionId[];
     if (Array.isArray(j.followups)) {
       meta.followups = j.followups
         .filter((f): f is string => typeof f === "string" && f.trim() !== "")
         .map((f) => f.trim().slice(0, 120))
-        .slice(0, 3);
+        .slice(0, 6);
     }
   } catch {
     // Unreadable META: the reply still shows, just without buttons and chips.
@@ -112,8 +113,21 @@ export function parseMeta(raw: string, links: PublicLinks = loadLinks()): ReplyM
     join_session: Object.keys(links.sessions.byDay).length > 0,
     website: links.website.url !== "",
     apply_niat: links.niatApplication.url !== "",
-    support: links.supportEmail !== "",
+    support: links.supportEmail !== "" || links.supportForm.url !== "",
   };
+  // A joining link is shown only for the one session language the user picked. Without a valid
+  // pick there is no join button at all (never every language at once).
+  const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+  const days = Object.keys(links.sessions.byDay);
+  const day = days.find((d) => same(d, meta.day ?? "")) ?? (days.length === 1 ? days[0] : "");
+  const sessionLang = day ? Object.keys(links.sessions.byDay[day]).find((l) => same(l, meta.sessionLang ?? "")) : undefined;
+  if (meta.actions.includes("join_session") && day && sessionLang) {
+    meta.day = day;
+    meta.sessionLang = sessionLang;
+  } else {
+    meta.actions = meta.actions.filter((a) => a !== "join_session");
+    meta.sessionLang = "";
+  }
   if (meta.status === "unanswered" && !meta.actions.includes("support")) meta.actions.push("support");
   meta.actions = [...new Set(meta.actions)].filter((a) => available[a] === true);
   return meta;
@@ -127,12 +141,23 @@ export class MetaSplitter {
   private buffer = "";
   private metaRaw = "";
   private inMeta = false;
+  /** Text seen before the reply marker. The model is told to start with the marker; anything it writes before it (notes to itself) is dropped. */
+  private pre = "";
+  private started = false;
 
   /** Returns the text that is safe to show now. */
   push(chunk: string): string {
     if (this.inMeta) {
       this.metaRaw += chunk;
       return "";
+    }
+    if (!this.started) {
+      this.pre += chunk;
+      const at = this.pre.indexOf(REPLY_MARKER);
+      if (at === -1) return "";
+      chunk = this.pre.slice(at + REPLY_MARKER.length).replace(/^\s+/, "");
+      this.pre = "";
+      this.started = true;
     }
     this.buffer += chunk;
     const at = this.buffer.indexOf(META_MARKER);
@@ -158,7 +183,14 @@ export class MetaSplitter {
 
   /** Call once at the end. Returns any text still held back, and the parsed META. */
   finish(links?: PublicLinks): { rest: string; meta: ReplyMeta } {
-    const rest = this.inMeta ? "" : this.buffer;
+    let rest = this.inMeta ? "" : this.buffer;
+    if (!this.started) {
+      // No reply marker at all: show what was written rather than nothing.
+      const at = this.pre.indexOf(META_MARKER);
+      rest = at === -1 ? this.pre : this.pre.slice(0, at);
+      if (at !== -1) this.metaRaw = this.pre.slice(at + META_MARKER.length);
+      this.pre = "";
+    }
     this.buffer = "";
     return { rest, meta: parseMeta(this.metaRaw, links) };
   }

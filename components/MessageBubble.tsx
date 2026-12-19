@@ -21,35 +21,34 @@ interface Props {
   onRetry: () => void;
 }
 
-function ActionButton({ id, links, lang, day }: { id: ActionId; links: PublicLinks; lang: string; day: string }) {
+function ActionButton({ id, links, sessionLang, day }: { id: ActionId; links: PublicLinks; sessionLang: string; day: string }) {
   const cls =
     "inline-flex min-h-11 items-center gap-2 rounded-xl bg-brand px-4 py-2 text-[15px] font-semibold text-white shadow-soft transition-colors hover:bg-brand-dark";
-  if (id === "support" && links.supportEmail) {
+  if (id === "support") {
     return (
-      <a href={supportMailto(links.supportEmail)} className={cls}>
-        <MailIcon width={18} height={18} /> Email {links.supportEmail}
-      </a>
+      <>
+        {links.supportForm.url && (
+          <a href={links.supportForm.url} target="_blank" rel="noopener noreferrer" className={cls}>
+            <LinkIcon width={18} height={18} /> {links.supportForm.label}
+          </a>
+        )}
+        {links.supportEmail && (
+          <a href={supportMailto(links.supportEmail)} className={cls}>
+            <MailIcon width={18} height={18} /> Email {links.supportEmail}
+          </a>
+        )}
+      </>
     );
   }
   if (id === "join_session") {
-    // Links are grouped by day, then by session language. Show the day the user asked about (or the
-    // only day there is), and within it the language of the reply, or every language if none matches.
-    const days = Object.keys(links.sessions.byDay);
-    const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
-    const picked = days.filter((d) => same(d, day));
-    const showDays = picked.length ? picked : days;
+    // Links are grouped by day, then by session language. Only the one link for the day and the
+    // session language the user picked is shown; the server has already checked both exist.
+    const url = links.sessions.byDay[day]?.[sessionLang];
+    if (!url) return null;
     return (
-      <>
-        {showDays.flatMap((d) => {
-          const all = Object.entries(links.sessions.byDay[d]);
-          const match = all.filter(([name]) => same(name, lang));
-          return (match.length ? match : all).map(([name, url]) => (
-            <a key={d + name} href={url} target="_blank" rel="noopener noreferrer" className={cls}>
-              <LinkIcon width={18} height={18} /> Join the {name} session ({d})
-            </a>
-          ));
-        })}
-      </>
+      <a href={url} target="_blank" rel="noopener noreferrer" className={cls}>
+        <LinkIcon width={18} height={18} /> Join the {sessionLang} session ({day})
+      </a>
     );
   }
   const link =
@@ -139,7 +138,7 @@ function MessageBubbleImpl({ message, links, streaming, isLast, onFeedback, onFo
         {done && message.meta && message.meta.actions.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-2">
             {message.meta.actions.map((id) => (
-              <ActionButton key={id} id={id} links={links} lang={message.meta?.lang ?? ""} day={message.meta?.day ?? ""} />
+              <ActionButton key={id} id={id} links={links} sessionLang={message.meta?.sessionLang ?? ""} day={message.meta?.day ?? ""} />
             ))}
           </div>
         )}
