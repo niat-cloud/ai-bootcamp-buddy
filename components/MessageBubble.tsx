@@ -52,7 +52,7 @@ function ActionButton({ id, links, sessionLang, day }: { id: ActionId; links: Pu
     );
   }
   const link =
-    id === "register" ? links.registration : id === "apply_niat" ? links.niatApplication : id === "website" ? links.website : null;
+    id === "register" ? links.registration : id === "apply_niat" ? links.niatApplication : id === "website" ? links.website : id === "whatsapp" ? links.whatsapp : null;
   if (!link?.url) return null;
   return (
     <a href={link.url} target="_blank" rel="noopener noreferrer" className={cls}>

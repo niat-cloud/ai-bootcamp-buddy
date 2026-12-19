@@ -46,6 +46,7 @@ export function loadLinks(): PublicLinks {
   const app = (raw.niatApplication ?? {}) as Record<string, unknown>;
   const web = (raw.website ?? {}) as Record<string, unknown>;
   const form = (raw.supportForm ?? {}) as Record<string, unknown>;
+  const wa = (raw.whatsapp ?? {}) as Record<string, unknown>;
   const sessions = (raw.sessions ?? {}) as Record<string, unknown>;
   // Only days that have at least one valid link are kept.
   const byDay: Record<string, Record<string, string>> = {};
@@ -55,6 +56,11 @@ export function loadLinks(): PublicLinks {
       if (httpUrl(url)) valid[lang.trim()] = httpUrl(url);
     }
     if (Object.keys(valid).length > 0) byDay[day.trim()] = valid;
+  }
+  // Session start time per day, e.g. { Sunday: "11:00 AM" }. Only for days that have links.
+  const times: Record<string, string> = {};
+  for (const [day, time] of Object.entries((sessions.times ?? {}) as Record<string, unknown>)) {
+    if (byDay[day.trim()] && clean(time)) times[day.trim()] = clean(time).slice(0, 40);
   }
   const email = clean(process.env.SUPPORT_EMAIL) || clean(raw.supportEmail);
   cachedLinks = {
@@ -68,7 +74,8 @@ export function loadLinks(): PublicLinks {
       url: httpUrl(process.env.REGISTRATION_URL) || httpUrl(reg.url),
     },
     website: { label: clean(web.label) || "Visit the AI Bootcamp website", url: httpUrl(web.url) },
-    sessions: { byDay },
+    sessions: { byDay, times },
+    whatsapp: { label: clean(wa.label) || "Open the WhatsApp channels", url: httpUrl(process.env.WHATSAPP_URL) || httpUrl(wa.url) },
     niatApplication: {
       label: clean(app.label) || "Apply for the NAT exam",
       url: httpUrl(process.env.NIAT_APPLICATION_URL) || httpUrl(app.url),

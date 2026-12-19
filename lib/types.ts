@@ -1,6 +1,6 @@
 // Types shared by the server and the browser.
 
-export type ActionId = "register" | "join_session" | "website" | "apply_niat" | "support";
+export type ActionId = "register" | "join_session" | "website" | "apply_niat" | "whatsapp" | "support";
 
 export type ReplyStatus = "answered" | "unanswered" | "off_topic" | "chat";
 
@@ -27,7 +27,9 @@ export interface PublicLinks {
   website: { label: string; url: string };
   registration: { label: string; url: string };
   /** Joining links for the live sessions: day -> session language -> link, e.g. { Sunday: { Hindi: "https://..." } }. */
-  sessions: { byDay: Record<string, Record<string, string>> };
+  sessions: { byDay: Record<string, Record<string, string>>; times: Record<string, string> };
+  /** The page that leads to the WhatsApp channels / community. */
+  whatsapp: { label: string; url: string };
   niatApplication: { label: string; url: string };
 }
 

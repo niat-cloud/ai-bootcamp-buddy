@@ -113,6 +113,7 @@ export function parseMeta(raw: string, links: PublicLinks = loadLinks()): ReplyM
     join_session: Object.keys(links.sessions.byDay).length > 0,
     website: links.website.url !== "",
     apply_niat: links.niatApplication.url !== "",
+    whatsapp: links.whatsapp.url !== "",
     support: links.supportEmail !== "" || links.supportForm.url !== "",
   };
   // A joining link is shown only for the one session language the user picked. Without a valid

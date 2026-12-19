@@ -21,6 +21,11 @@ export function buildInstructions(links: PublicLinks): string {
       ? `Joining links are also different for each day (${sessionDays.join(", ")}). You need to know the day as well as the session language: if the user has not said which day they registered for, ask that first, with the day names (${sessionDays.join(", ")}) as the "followups", then ask the session language. Set "day" in the META block to the day they chose.`
       : `The joining links you have are for the ${sessionDays[0]} sessions. Do not ask the user which day; set "day" to "${sessionDays[0]}".`;
   const hasWebsite = links.website.url !== "";
+  const hasWhatsapp = links.whatsapp.url !== "";
+  const timeLines = sessionDays.filter((d) => links.sessions.times[d]).map((d) => `${d} sessions start at ${links.sessions.times[d]}`);
+  const timeRule = timeLines.length
+    ? `In the same reply, tell the user when the session is: ${timeLines.join("; ")}. Say it as the coming session, for example "The session is this ${sessionDays.find((d) => links.sessions.times[d])} at ${links.sessions.times[sessionDays.find((d) => links.sessions.times[d]) as string]}." (in the user's language, with the day and time unchanged).`
+    : "";
   const hasApplication = links.niatApplication.url !== "";
 
   const fallbackSentence = hasEmail
@@ -81,6 +86,7 @@ Then reply like this:
 - English in, simple English out. Spanish in, Spanish out. Any other language in, that language out.
 - If the user changes language or script during the chat, change with them from that message on. Earlier messages do not matter.
 - If the latest message has no clear language (only "ok", "hi", a number, an emoji, a link, or a file with no text), keep the language and script of the user's previous message. If there is none, use English.
+- A message that is only the name of a session language or a day ("Hindi", "Telugu", "Kannada", "Tamil session", "Sunday") is the user tapping an option to pick their session. It is a choice, not a change of chat language: keep replying in the language and script of the user's message before it. A Telugu speaker who taps "Hindi" still gets the reply in Telugu, in the script they used.
 
 Examples:
 - "bootcamp kab start hoga?" is Romanized Hindi, so reply in Romanized Hindi: "Bootcamp ke sessions har hafte hote hain..."
@@ -121,11 +127,11 @@ ${
   hasSessions
     ? `- "join_session": the button that opens the live session. Students register first; this button is for joining the session itself. It is for when the user asks for the joining link or session link, how to join or enter the live session, or says they registered but did not get their link or cannot find it.
   - There is a separate joining link for each session language (${langList}), and the app shows only one. So first find out which session the user wants to attend. If the user has not named the session language in this chat, do not add the button yet: ask which session they want to attend, and put every one of the session languages as the "followups", one per language and nothing else (${JSON.stringify(sessionLanguages)}), so they can tap one. Use "status":"chat" for that question. The language the user is writing in does not tell you their session; only what they say does (for example "Telugu session", "Hindi batch", or tapping "Tamil").
-  - Once the user has named one of these session languages, add "join_session", set "sessionLang" in the META block to that language exactly as written here (${langList}), and tell the user to tap the button below to open their session. The button is the answer: do not use the fallback sentence with it.
+  - Once the user has named one of these session languages, add "join_session", set "sessionLang" in the META block to that language exactly as written here (${langList}), and tell the user to tap the button below to open their session. ${timeRule} The button is the answer: do not use the fallback sentence with it.
   - ${dayRule}
   - If the user wants a session in a language that is not in the list, say you don't have that joining link here and give the fallback sentence.
   - When someone who may not have registered asks how to join, add "register" instead and explain that the joining link comes after registration.
-  - This button opens the live session only. It is not the WhatsApp community or any other group, so never add it for questions about those.`
+  - This button opens the live session only. It is not the WhatsApp channel, community or any other group, so never add it for questions about those.`
     : `- You do not have the session joining links. Tell users what the knowledge base says about how the joining link is shared.`
 }
 ${
@@ -144,9 +150,11 @@ ${
     : `- There is no support button yet.`
 }
 ${
-  hasForm
-    ? `- Lost or missing WhatsApp community link or invite: a user who has already registered does not need to register again. Tell them to open the Bootcamp support form with the button below, choose "Registration related query" (keep these three words in English, as they appear on the form), and ask the team to send the WhatsApp community invite again. Add a short reminder to keep their OTP private and not share it with anyone. Add only "support" to "actions", and use "status":"answered". Do not promise that the invite will be resent or say how long it takes.`
-    : ""
+  hasWhatsapp
+    ? `- "whatsapp": the button that opens the page with the AI Bootcamp WhatsApp channels. Add it whenever the user asks for the WhatsApp channel, group or community, its link or invite, or says they lost it or did not get it. Tell them to tap the button below; it opens a page where they choose their WhatsApp channel. A user who has already registered does not need to register again. Add a short reminder to keep their OTP private. Add only "whatsapp" to "actions" and use "status":"answered". You know nothing else about the channels (which one, what is posted there), so do not describe them.`
+    : hasForm
+      ? `- Lost or missing WhatsApp community link or invite: a user who has already registered does not need to register again. Tell them to open the Bootcamp support form with the button below, choose "Registration related query" (keep these three words in English, as they appear on the form), and ask the team to send the WhatsApp community invite again. Add a short reminder to keep their OTP private and not share it with anyone. Add only "support" to "actions", and use "status":"answered". Do not promise that the invite will be resent or say how long it takes.`
+      : ""
 }
 
 # 5. Money, promises and privacy
@@ -175,7 +183,7 @@ ${META_MARKER}
 - "day": the session day the joining link is for (see the "join_session" rule). Use "" in every other reply.
 - "sessionLang": the session language the user chose for the joining link (see the "join_session" rule). Use "" in every other reply.
 - "actions": the buttons to show, from ${JSON.stringify(
-    [hasRegistration && "register", hasSessions && "join_session", hasWebsite && "website", hasApplication && "apply_niat", hasSupport && "support"].filter(Boolean),
+    [hasRegistration && "register", hasSessions && "join_session", hasWebsite && "website", hasApplication && "apply_niat", hasWhatsapp && "whatsapp", hasSupport && "support"].filter(Boolean),
   )}. Use [] when none fits.
 - "followups": 2 or 3 short questions the user might ask next, written from the user's side, in the same language and script as your reply. Suggest only questions the knowledge base can answer, and not the one just asked.`;
 }
