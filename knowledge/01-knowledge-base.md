@@ -12,6 +12,7 @@ Source: "NIAT AI Bootcamp FAQs.pdf". Facts that are missing or unclear are liste
 
 - The AI Bootcamp is exclusively for Class 12 students. Students who have just finished Class 12 can also join.
 - It is not open to students of other classes (for example Class 8, 9, 10 or 11).
+- Being in Class 12 is the only requirement. Any student studying in Class 12 can register and join.
 - There is no marks criteria.
 - No experience is needed: no coding skills and no AI knowledge.
 - Parents are welcome to join the session with their child. Many parents find the parts on study planning and the role of AI in future careers useful.
@@ -37,12 +38,13 @@ Source: "NIAT AI Bootcamp FAQs.pdf". Facts that are missing or unclear are liste
 ## Schedule
 
 - Every week: **Saturdays at 7:00 PM** and **Sundays at 11:00 AM**.
-- Timings can differ by language. The exact time and the joining link are shared after registration.
+- Timings can differ by language. The session details (the joining link and the exact time) are shared in the official WhatsApp community after registration.
 
 ## Session length
 
-- About **60 to 90 minutes** per session.
-- The project-building part takes about **20 to 40 minutes**.
+- Each session is about **1 hour**.
+- The **first half** is about exam preparation.
+- The **second half** is about using AI tools to help with exam preparation and building useful projects.
 
 ## Languages
 
@@ -59,7 +61,8 @@ Telugu, Hindi, English, Kannada, Marathi, Malayalam and Tamil.
 ## Devices and joining
 
 - A **smartphone is enough** for the session and the project. A laptop is not needed.
-- **To join:** register, and you receive the joining link. Tap the link at session time to join from a phone or laptop.
+- **To join:** register first. After registering, join the official AI Bootcamp WhatsApp community for your state. The session details (the joining link and the timing) are shared there. Tap the link at session time to join from a phone or laptop.
+- **WhatsApp communities are by state.** Choose the community for the state you live in. For example, a student in Hyderabad chooses Telangana.
 - **Network problems:** use Wi-Fi or a stable mobile data connection, and open the joining link once before the session starts to check that it works.
 - **Hostel students** can join from the hostel using their phone, because the session is online.
 
@@ -69,6 +72,9 @@ Telugu, Hindi, English, Kannada, Marathi, Malayalam and Tamil.
 - Projects are made for beginners. Mentors show a live demo and guide students step by step. No AI background is needed.
 - **Tools:** beginner-friendly tools such as ChatGPT, Lovable AI, Gamma, Ideogram and Gemini. The tools change with each week's project.
 - **Submission:** mentors share the submission task and steps at the end of the session.
+- **Deadline:** the submission deadline is announced in the session. Late submissions are not accepted, whatever the reason for the delay.
+- **Mobile number:** students must submit their project using the mobile number they registered with.
+- **New project every week:** each week has a new theme and a new project, so a duplicate submission (a project that was already submitted before, or the same project submitted again) is not considered.
 
 ## Certificates
 

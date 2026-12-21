@@ -75,7 +75,7 @@ export function loadLinks(): PublicLinks {
     },
     website: { label: clean(web.label) || "Visit the AI Bootcamp website", url: httpUrl(web.url) },
     sessions: { byDay, times },
-    whatsapp: { label: clean(wa.label) || "Open the WhatsApp channels", url: httpUrl(process.env.WHATSAPP_URL) || httpUrl(wa.url) },
+    whatsapp: { label: clean(wa.label) || "Find your WhatsApp community", url: httpUrl(process.env.WHATSAPP_URL) || httpUrl(wa.url) },
     niatApplication: {
       label: clean(app.label) || "Apply for the NAT exam",
       url: httpUrl(process.env.NIAT_APPLICATION_URL) || httpUrl(app.url),

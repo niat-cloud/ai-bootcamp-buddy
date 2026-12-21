@@ -37,10 +37,10 @@ You get a head start. You learn how AI tools work and how to use them on real pr
 ## Sessions and schedule
 
 ### BC011: When are the AI Bootcamp sessions held?
-Sessions happen every week, on Saturdays at 7:00 PM and Sundays at 11:00 AM. Timings can differ by language, so the exact time and joining link are shared with you after you register.
+Sessions happen every week, on Saturdays at 7:00 PM and Sundays at 11:00 AM. Timings can differ by language. After you register, the exact time and the joining link are shared in the official WhatsApp community for your state.
 
 ### BC012: How long is each bootcamp session?
-Each session is about 60 to 90 minutes long. The project-building part takes about 20 to 40 minutes of that.
+Each session is about 1 hour long. The first half is about exam preparation. The second half is about using AI tools to help with exam preparation and building useful projects.
 
 ### BC013: Which languages are the bootcamp sessions in?
 Sessions are held in Telugu, Hindi, English, Kannada, Marathi, Malayalam and Tamil.
@@ -87,16 +87,19 @@ No. A smartphone is enough for both the session and the project.
 No. The bootcamp is made for beginners and uses no-code AI tools. You start from the basics.
 
 ### BC027: How do I join a bootcamp session?
-Register for the bootcamp and you will receive the joining link. At session time, tap the link to join from your phone or laptop.
+Register for the bootcamp first. Then join the official AI Bootcamp WhatsApp community for your state, where the joining link and the session timing are shared. At session time, tap the link to join from your phone or laptop.
 
 ### BC028: When will I get the joining link for the bootcamp?
-You get the joining link after you register. The exact session time for your language is shared with it.
+After you register, the joining link and the exact session time are shared in the official WhatsApp community for your state.
 
 ### BC029: I have network problems. How can I attend the bootcamp session smoothly?
 Use Wi-Fi or a stable mobile data connection. Open the joining link once before the session starts to check that it works.
 
 ### BC030: I stay in a hostel. Can I join the AI Bootcamp?
 Yes. The session is online, so you can join from your hostel using your phone.
+
+### BC055: Which WhatsApp community should I join after registering?
+Join the official AI Bootcamp WhatsApp community for the state you live in. For example, if you are in Hyderabad, choose Telangana. The joining link and session timing are shared in the community.
 
 ## Projects
 
@@ -107,7 +110,7 @@ You build something new every week using AI, such as an app, website, song, vide
 No. The projects are made for beginners. Mentors show a live demo and guide you step by step, and you don't need any AI background.
 
 ### BC033: How long does the bootcamp project take?
-The project-building part of each session takes about 20 to 40 minutes. The whole session is about 60 to 90 minutes.
+The project is built in the second half of the session. The whole session is about 1 hour: the first half is about exam preparation, and the second half is about using AI tools and building useful projects.
 
 ### BC034: Which AI tools will I use in the bootcamp?
 You use beginner-friendly tools such as ChatGPT, Lovable AI, Gamma, Ideogram and Gemini. The tools change with each week's project.
@@ -117,6 +120,15 @@ Yes. A smartphone is enough for both the session and the project.
 
 ### BC036: How do I submit my bootcamp project?
 The mentors share the submission task and the steps at the end of each session.
+
+### BC052: What is the deadline to submit my bootcamp project? Are late submissions accepted?
+The submission deadline is announced in the session. Late submissions are not accepted, whatever the reason for the delay, so submit before the deadline.
+
+### BC053: Can I submit a project I already submitted before, or the same project again?
+No. Every week has a new theme and a new project, so duplicate submissions are not considered. Build and submit that week's project.
+
+### BC054: Which mobile number should I use to submit my project?
+Submit your project using the mobile number you registered with.
 
 ## Certificates, rewards and scholarships
 
