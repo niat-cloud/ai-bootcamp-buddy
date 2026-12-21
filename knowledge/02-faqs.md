@@ -40,7 +40,7 @@ You get a head start. You learn how AI tools work and how to use them on real pr
 Sessions happen every week, on Saturdays at 7:00 PM and Sundays at 11:00 AM. Timings can differ by language. After you register, the exact time and the joining link are shared in the official WhatsApp community for your state.
 
 ### BC012: How long is each bootcamp session?
-Each session is about 1 hour long. The first half is about exam preparation. The second half is about using AI tools to help with exam preparation and building useful projects.
+Each session is about 1 hour 30 minutes (90 minutes) long. The first half is about exam preparation. The second half is about using AI tools to help with exam preparation and building useful projects.
 
 ### BC013: Which languages are the bootcamp sessions in?
 Sessions are held in Telugu, Hindi, English, Kannada, Marathi, Malayalam and Tamil.
@@ -110,7 +110,7 @@ You build something new every week using AI, such as an app, website, song, vide
 No. The projects are made for beginners. Mentors show a live demo and guide you step by step, and you don't need any AI background.
 
 ### BC033: How long does the bootcamp project take?
-The project is built in the second half of the session. The whole session is about 1 hour: the first half is about exam preparation, and the second half is about using AI tools and building useful projects.
+The project is built in the second half of the session. The whole session is about 1 hour 30 minutes (90 minutes): the first half is about exam preparation, and the second half is about using AI tools and building useful projects.
 
 ### BC034: Which AI tools will I use in the bootcamp?
 You use beginner-friendly tools such as ChatGPT, Lovable AI, Gamma, Ideogram and Gemini. The tools change with each week's project.

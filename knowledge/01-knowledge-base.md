@@ -42,7 +42,7 @@ Source: "NIAT AI Bootcamp FAQs.pdf". Facts that are missing or unclear are liste
 
 ## Session length
 
-- Each session is about **1 hour**.
+- Each session is about **1 hour 30 minutes (90 minutes)**.
 - The **first half** is about exam preparation.
 - The **second half** is about using AI tools to help with exam preparation and building useful projects.
 
