@@ -48,7 +48,7 @@ Source: "NIAT AI Bootcamp FAQs.pdf". Facts that are missing or unclear are liste
 
 ## Languages
 
-Telugu, Hindi, English, Kannada, Marathi, Malayalam and Tamil.
+Telugu, Hindi, Kannada, Marathi and English.
 
 ## How a session works
 

@@ -62,6 +62,9 @@ export function loadLinks(): PublicLinks {
   for (const [day, time] of Object.entries((sessions.times ?? {}) as Record<string, unknown>)) {
     if (byDay[day.trim()] && clean(time)) times[day.trim()] = clean(time).slice(0, 40);
   }
+  const list = (v: unknown) => (Array.isArray(v) ? v.map(clean).filter(Boolean).slice(0, 60) : []);
+  // Every session language on offer: the listed ones plus any that has a link.
+  const languages = [...new Set([...list(sessions.languages), ...Object.values(byDay).flatMap((l) => Object.keys(l))])];
   const email = clean(process.env.SUPPORT_EMAIL) || clean(raw.supportEmail);
   cachedLinks = {
     supportEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? email : "",
@@ -74,8 +77,13 @@ export function loadLinks(): PublicLinks {
       url: httpUrl(process.env.REGISTRATION_URL) || httpUrl(reg.url),
     },
     website: { label: clean(web.label) || "Visit the AI Bootcamp website", url: httpUrl(web.url) },
-    sessions: { byDay, times },
-    whatsapp: { label: clean(wa.label) || "Find your WhatsApp community", url: httpUrl(process.env.WHATSAPP_URL) || httpUrl(wa.url) },
+    sessions: { byDay, times, languages },
+    whatsapp: {
+      label: clean(wa.label) || "Find your WhatsApp community",
+      url: httpUrl(process.env.WHATSAPP_URL) || httpUrl(wa.url),
+      states: list(wa.states),
+      otherStates: clean(wa.otherStates),
+    },
     niatApplication: {
       label: clean(app.label) || "Apply for the NAT exam",
       url: httpUrl(process.env.NIAT_APPLICATION_URL) || httpUrl(app.url),

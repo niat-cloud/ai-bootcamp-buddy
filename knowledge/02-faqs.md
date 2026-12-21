@@ -43,10 +43,10 @@ Sessions happen every week, on Saturdays at 7:00 PM and Sundays at 11:00 AM. Tim
 Each session is about 1 hour 30 minutes (90 minutes) long. The first half is about exam preparation. The second half is about using AI tools to help with exam preparation and building useful projects.
 
 ### BC013: Which languages are the bootcamp sessions in?
-Sessions are held in Telugu, Hindi, English, Kannada, Marathi, Malayalam and Tamil.
+Sessions are held in Telugu, Hindi, Kannada, Marathi and English.
 
 ### BC014: Can I attend the bootcamp in my own language?
-Sessions run in Telugu, Hindi, English, Kannada, Marathi, Malayalam and Tamil. Timings can differ by language, and the exact time for your session is shared after you register.
+Sessions run in Telugu, Hindi, Kannada, Marathi and English. Timings can differ by language. After you register, the exact time for your session is shared in the official WhatsApp community for your state.
 
 ### BC015: Are the bootcamp sessions live or recorded?
 The sessions are live and online. You can ask the mentors questions in the chat during the session.

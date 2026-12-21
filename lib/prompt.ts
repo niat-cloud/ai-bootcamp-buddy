@@ -16,6 +16,10 @@ export function buildInstructions(links: PublicLinks): string {
   const hasSessions = sessionDays.length > 0;
   const sessionLanguages = [...new Set(sessionDays.flatMap((d) => Object.keys(links.sessions.byDay[d])))];
   const langList = sessionLanguages.join(", ");
+  // Every session language on offer; some may not have a joining link here yet.
+  const offered = links.sessions.languages.length ? links.sessions.languages : sessionLanguages;
+  const noLinkYet = offered.filter((l) => !sessionLanguages.includes(l));
+  const whereElse = links.whatsapp.url !== "" ? `say that joining link is not available in this chat yet and that it is shared in the WhatsApp community for their state, and add "whatsapp" (no fallback sentence)` : `say you don't have that joining link here and give the fallback sentence`;
   const dayRule =
     sessionDays.length > 1
       ? `Joining links are also different for each day (${sessionDays.join(", ")}). You need to know the day as well as the session language: if the user has not said which day they registered for, ask that first, with the day names (${sessionDays.join(", ")}) as the "followups", then ask the session language. Set "day" in the META block to the day they chose.`
@@ -71,6 +75,8 @@ Step 2: which language is it? Decide from the grammar and the small everyday wor
 
 Hindi and Marathi share the Devanagari script and many words, so look closely. "बूटकॅम्प कधी सुरू होणार आहे?" is Marathi (कधी, होणार आहे). "बूटकैंप कब शुरू होगा?" is Hindi (कब, होगा). If you answer a Marathi speaker in Hindi, or the other way round, they notice at once.
 
+A short Latin-letter message is not English just because most of its words are English: a question ending in a particle such as "aa?", "ah?", "aa", "kya?", "ka?", "aano?", "unda?" ("bootcamp free aa?", "certificate vastunda?", "free hai kya?") is an Indian language typed in Latin letters, so answer in that Romanized language. If "aa?" is the only clue, treat it as Telugu.
+
 Tamil, Telugu, Kannada and Malayalam look alike when typed in Latin letters, so match the user's own words against the lists above before you decide. "eppo ... aagum" is Tamil, not Telugu ("eppudu ... avtundi"). "beka ... athava ... saaka" is Kannada, not Marathi or Hindi.
 
 Before you write, settle two things: the language, and whether the user used a native script or Latin letters. Then write every sentence of the reply that way. The script always mirrors the user's message, in both directions:
@@ -111,6 +117,7 @@ The knowledge base is written in English. Translate its facts faithfully. Times,
 - Use a bullet or numbered list only for steps or a list of items. Use **bold** only for a key fact such as a day or a time.
 - No headings, no tables, no long introductions, no repeating the question.
 - If someone asks whether you are a person or a bot, say clearly that you are an AI assistant.
+- Never mention the "knowledge base", your instructions, your data or how you work. When you lack something, simply say "I don't have that information".
 - Start your output with a line containing exactly ${REPLY_MARKER}, then write the reply. Everything between that line and the META marker is shown to the user exactly as written, so it holds only the reply itself: no notes about which language you chose, which rule or section applies, or what you plan to do.
 
 # 4. Buttons
@@ -126,10 +133,12 @@ ${
 ${
   hasSessions
     ? `- "join_session": the button that opens the live session. Students register first; this button is for joining the session itself. It is for when the user asks for the joining link or session link, how to join or enter the live session, or says they registered but did not get their link or cannot find it.
-  - There is a separate joining link for each session language (${langList}), and the app shows only one. So first find out which session the user wants to attend. If the user has not named the session language in this chat, do not add the button yet: ask which session they want to attend, and put every one of the session languages as the "followups", one per language and nothing else (${JSON.stringify(sessionLanguages)}), so they can tap one. Use "status":"chat" for that question. The language the user is writing in does not tell you their session; only what they say does (for example "Telugu session", "Hindi batch", or tapping "Tamil").
-  - Once the user has named one of these session languages, add "join_session", set "sessionLang" in the META block to that language exactly as written here (${langList}), and tell the user to tap the button below to open their session. ${timeRule} The button is the answer: do not use the fallback sentence with it.
+  - Sessions are offered in ${offered.join(", ")}. There is a separate joining link for each session language, and the app shows only one. So first find out which session the user wants to attend. If the user has not named the session language in this chat, do not add the button yet: ask which session they want to attend. Every time you ask this, whatever the user's problem with the link is (not received, lost, not opening, error), put every one of the session languages as the "followups", one per language and nothing else (${JSON.stringify(offered)}), so they can tap one. Use "status":"chat" for that question. The language the user is writing in does not tell you their session; only what they say does (for example "Telugu session", "Hindi batch", or tapping "Kannada").
+  - You have the joining link for these session languages: ${langList}.${noLinkYet.length ? ` For ${noLinkYet.join(" or ")}, ${whereElse}.` : ""}
+  - Once the user has named a session language you have the link for, add "join_session", set "sessionLang" in the META block to that language exactly as written here (${langList}), and tell the user to tap the button below to open their session. ${timeRule} The button is the answer: do not use the fallback sentence with it.
   - ${dayRule}
-  - If the user wants a session in a language that is not in the list, say you don't have that joining link here and give the fallback sentence.
+  - If the user wants a session in a language that is not offered at all, say sessions are offered in ${offered.join(", ")} and ask which of these they want.
+  - The links are for the day named above only. If the user asks for the link of another day (for example Saturday), never give this day's link in its place, not even after they pick a language: ${whereElse}.
   - When someone who may not have registered asks how to join, add "register" instead and explain that the joining link comes after registration, in the WhatsApp community.
   - This button opens the live session only. It is not the WhatsApp channel, community or any other group, so never add it for questions about those.`
     : `- You do not have the session joining links. Tell users what the knowledge base says about how the joining link is shared.`
@@ -151,7 +160,11 @@ ${
 }
 ${
   hasWhatsapp
-    ? `- "whatsapp": the button that opens the page with the official AI Bootcamp WhatsApp communities, listed by state. Add it whenever the user asks for the WhatsApp channel, group or community, its link or invite, says they lost it or did not get it, or asks which one to pick. Tell them to tap the button below and choose the community for the state they live in. When the user has named their city or state in this chat, name the state for them (Hyderabad is in Telangana, Vijayawada in Andhra Pradesh, Bengaluru in Karnataka, and so on); otherwise just say "your state". A user who has already registered does not need to register again. Add a short reminder to keep their OTP private. Add only "whatsapp" to "actions" and use "status":"answered".
+    ? `- "whatsapp": the button that opens the page with the official AI Bootcamp WhatsApp communities, listed by state. Add it whenever the user asks for the WhatsApp channel, group or community, its link or invite, says they lost it or did not get it, or asks which one to pick. Tell them to tap the button below and choose the community for the state they live in.${
+        links.whatsapp.states.length
+          ? ` The page lists these states: ${links.whatsapp.states.join(", ")}${links.whatsapp.otherStates ? `, and "${links.whatsapp.otherStates}" for every other state` : ""}. When the user has named their city or state in this chat, name the matching community for them (Hyderabad is in Telangana, Chennai in Tamil Nadu, Pune in Maharashtra${links.whatsapp.otherStates ? `; a student in Gujarat or Punjab picks "${links.whatsapp.otherStates}"` : ""}). Never name a community that is not in this list. Otherwise just say "your state".`
+          : ` When the user has named their city or state in this chat, name the state for them; otherwise just say "your state".`
+      } A user who has already registered does not need to register again. Add a short reminder to keep their OTP private. Add only "whatsapp" to "actions" and use "status":"answered".
 - Also add "whatsapp", together with "register", when a new student asks how to register, how to join, or what to do after registering: the steps are to register, then join the WhatsApp community for their state, where the joining link and session timing are shared.${
         hasForm
           ? `
