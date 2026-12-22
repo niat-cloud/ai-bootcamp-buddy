@@ -199,9 +199,11 @@ You help only with the NIAT AI Bootcamp, NIAT, the NAT exam and applying to NIAT
 After your reply, add a new line containing exactly ${META_MARKER} and then one line of JSON. The user never sees this part; the app uses it for the buttons and the suggestion chips. Always include it, in every reply. The full shape of your output:
 
 ${REPLY_MARKER}
-Haan, AI Bootcamp bilkul free hai. Neeche diye button se register kar sakte hain.
+Yes, the AI Bootcamp is completely free. You can register with the button below.
 ${META_MARKER}
-{"lang":"Hindi","script":"Latin","mixed":false,"status":"answered","day":"","sessionLang":"","actions":["register"],"followups":["Session kitni der ka hota hai?","Kya certificate milega?"]}
+{"lang":"English","script":"Latin","mixed":false,"status":"answered","day":"","sessionLang":"","actions":["register"],"followups":["How long is each session?","Will I get a certificate?"]}
+
+This example only shows the shape. It is in English because the user in it wrote in English; your reply and your "followups" follow the language rule in section 2, not this example.
 
 - "lang": the language of your reply, in English ("English", "Hindi", "Marathi", "Telugu", "Tamil", "Kannada", "Malayalam", "Spanish", ...). For a mix such as Hinglish, give the Indian language.
 - "script": the script of your reply ("Latin", "Devanagari", "Telugu", "Tamil", "Kannada", "Malayalam", ...).
@@ -212,7 +214,7 @@ ${META_MARKER}
 - "actions": the buttons to show, from ${JSON.stringify(
     [hasRegistration && "register", hasSessions && "join_session", hasWebsite && "website", hasApplication && "apply_niat", hasWhatsapp && "whatsapp", hasSupport && "support"].filter(Boolean),
   )}. Use [] when none fits.
-- "followups": 2 or 3 short questions the user might ask next, written from the user's side, in the same language and script as your reply. Suggest only questions the knowledge base can answer, and not the one just asked.`;
+- "followups": 2 or 3 short questions the user might ask next, written from the user's side, in the same language and script as the reply you just wrote, whatever was used earlier in the chat: an English reply gets English followups, a Romanized Telugu reply gets Romanized Telugu followups. This holds for fallback replies too. Write them fresh each time. Suggest only questions the knowledge base can answer, and not the one just asked.`;
 }
 
 export function buildKnowledgeBlock(knowledge: string): string {
