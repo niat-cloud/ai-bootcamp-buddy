@@ -227,7 +227,7 @@ export function ChatApp({ links, embed = false }: { links: PublicLinks; embed?: 
 
   return (
     <div className="flex h-dvh flex-col bg-paper">
-      <header className="z-20 flex h-16 shrink-0 items-center gap-2 border-b border-line bg-white px-2 sm:px-4">
+      <header className="relative z-20 flex h-16 shrink-0 items-center gap-2 border-b border-line bg-white px-2 sm:px-4">
         <button
           onClick={() => setDrawerOpen(true)}
           className="flex h-11 w-11 items-center justify-center rounded-xl text-ink hover:bg-cream md:hidden"
@@ -246,11 +246,17 @@ export function ChatApp({ links, embed = false }: { links: PublicLinks; embed?: 
           <a
             href={links.supportForm.url || supportMailto(links.supportEmail)}
             {...(links.supportForm.url ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-            className="flex h-10 shrink-0 items-center gap-2 rounded-xl bg-brand px-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
+            className="group relative flex h-10 shrink-0 items-center gap-2 rounded-xl bg-brand px-3 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
             aria-label={links.supportForm.url ? "Talk to our team through the support form" : "Talk to our team by email"}
           >
             <MailIcon width={18} height={18} />
             <span className="hidden sm:inline">Talk to our team</span>
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute right-0 top-full z-50 mt-2 whitespace-nowrap rounded-lg bg-ink px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100 sm:hidden"
+            >
+              Talk to our team
+            </span>
           </a>
         )}
         {embed && (
