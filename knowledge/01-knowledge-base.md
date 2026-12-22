@@ -37,7 +37,7 @@ Source: "NIAT AI Bootcamp FAQs.pdf". Facts that are missing or unclear are liste
 
 ## Schedule
 
-- Every week: **Saturdays at 7:00 PM** and **Sundays at 11:00 AM**.
+- Every week: **Saturdays, 7:00 PM to 8:30 PM** and **Sundays, 11:00 AM to 12:30 PM**.
 - Timings can differ by language. The session details (the joining link and the exact time) are shared in the official WhatsApp community after registration.
 
 ## Session length
@@ -48,7 +48,7 @@ Source: "NIAT AI Bootcamp FAQs.pdf". Facts that are missing or unclear are liste
 
 ## Languages
 
-Telugu, Hindi, Kannada, Marathi and English.
+Telugu, Hindi, Kannada, Tamil, Marathi and English.
 
 ## How a session works
 

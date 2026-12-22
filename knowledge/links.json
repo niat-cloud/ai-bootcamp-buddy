@@ -16,7 +16,12 @@
   "sessions": {
     "_note": "Joining links for the live sessions: one block per day, one link per session language. Leave a day empty ({}) until you have its links. 'languages' lists every session language on offer; for one without a link here, the bot sends the student to the WhatsApp community. 'times' is the start time per day.",
     "byDay": {
-      "Saturday": {},
+      "Saturday": {
+        "Tamil": "https://meetings.ccbp.in/mid/mega-ai-buildathon?auto_redirect=1&custom_id=",
+        "Hindi": "https://meetings.ccbp.in/mid/ai-bootcamp-a6?auto_redirect=1&custom_id=",
+        "Telugu": "https://meetings.ccbp.in/mid/ai-bootcamp-a5?auto_redirect=1&custom_id=",
+        "Kannada": "https://meetings.ccbp.in/mid/ai-bootcamp-a4?auto_redirect=1&custom_id="
+      },
       "Sunday": {
         "Hindi": "https://meetings.ccbp.in/mid/ai-bootcamp?auto_redirect=1&custom_id=",
         "Telugu": "https://meetings.ccbp.in/mid/ai-bootcamp-a3?auto_redirect=1&custom_id=",
@@ -24,7 +29,8 @@
       }
     },
     "times": {
-      "Sunday": "11:00 AM"
+      "Saturday": "7:00 PM to 8:30 PM",
+      "Sunday": "11:00 AM to 12:30 PM"
     },
     "languages": [
       "Telugu",

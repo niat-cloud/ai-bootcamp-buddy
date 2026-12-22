@@ -37,16 +37,16 @@ You get a head start. You learn how AI tools work and how to use them on real pr
 ## Sessions and schedule
 
 ### BC011: When are the AI Bootcamp sessions held?
-Sessions happen every week, on Saturdays at 7:00 PM and Sundays at 11:00 AM. Timings can differ by language. After you register, the exact time and the joining link are shared in the official WhatsApp community for your state.
+Sessions happen every week, on Saturdays from 7:00 PM to 8:30 PM and Sundays from 11:00 AM to 12:30 PM. Timings can differ by language. After you register, the exact time and the joining link are shared in the official WhatsApp community for your state.
 
 ### BC012: How long is each bootcamp session?
 Each session is about 1 hour 30 minutes (90 minutes) long. The first half is about exam preparation. The second half is about using AI tools to help with exam preparation and building useful projects.
 
 ### BC013: Which languages are the bootcamp sessions in?
-Sessions are held in Telugu, Hindi, Kannada, Marathi and English.
+Sessions are held in Telugu, Hindi, Kannada, Tamil, Marathi and English.
 
 ### BC014: Can I attend the bootcamp in my own language?
-Sessions run in Telugu, Hindi, Kannada, Marathi and English. Timings can differ by language. After you register, the exact time for your session is shared in the official WhatsApp community for your state.
+Sessions run in Telugu, Hindi, Kannada, Tamil, Marathi and English. Timings can differ by language. After you register, the exact time for your session is shared in the official WhatsApp community for your state.
 
 ### BC015: Are the bootcamp sessions live or recorded?
 The sessions are live and online. You can ask the mentors questions in the chat during the session.

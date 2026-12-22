@@ -20,15 +20,18 @@ export function buildInstructions(links: PublicLinks): string {
   const offered = links.sessions.languages.length ? links.sessions.languages : sessionLanguages;
   const noLinkYet = offered.filter((l) => !sessionLanguages.includes(l));
   const whereElse = links.whatsapp.url !== "" ? `say that joining link is not available in this chat yet and that it is shared in the WhatsApp community for their state, and add "whatsapp" (no fallback sentence)` : `say you don't have that joining link here and give the fallback sentence`;
-  const dayRule =
-    sessionDays.length > 1
-      ? `Joining links are also different for each day (${sessionDays.join(", ")}). You need to know the day as well as the session language: if the user has not said which day they registered for, ask that first, with the day names (${sessionDays.join(", ")}) as the "followups", then ask the session language. Set "day" in the META block to the day they chose.`
-      : `The joining links you have are for the ${sessionDays[0]} sessions. Do not ask the user which day; set "day" to "${sessionDays[0]}".`;
+  const multiDay = sessionDays.length > 1;
+  const dayList = sessionDays.join(" or ");
+  const linksByDay = sessionDays.map((d) => `${d}: ${Object.keys(links.sessions.byDay[d]).join(", ")}`).join("; ");
+  // Language options to offer once the day is known: the ones with a link that day, then the ones with no link on any day.
+  const chipsByDay = sessionDays
+    .map((d) => `${multiDay ? `for ${d} ` : ""}${JSON.stringify([...Object.keys(links.sessions.byDay[d]), ...noLinkYet])}`)
+    .join("; ");
   const hasWebsite = links.website.url !== "";
   const hasWhatsapp = links.whatsapp.url !== "";
-  const timeLines = sessionDays.filter((d) => links.sessions.times[d]).map((d) => `${d} sessions start at ${links.sessions.times[d]}`);
-  const timeRule = timeLines.length
-    ? `In the same reply, tell the user when the session is: ${timeLines.join("; ")}. Say it as the coming session, for example "The session is this ${sessionDays.find((d) => links.sessions.times[d])} at ${links.sessions.times[sessionDays.find((d) => links.sessions.times[d]) as string]}." (in the user's language, with the day and time unchanged).`
+  const timedDays = sessionDays.filter((d) => links.sessions.times[d]);
+  const timeRule = timedDays.length
+    ? `In the same reply, tell the user when that session is: ${timedDays.map((d) => `${d} sessions run ${links.sessions.times[d]}`).join("; ")}. Say it as the coming session, for example "The session is this ${timedDays[0]}, ${links.sessions.times[timedDays[0]]}." (in the user's language, with the day and time unchanged). Give only the time of the day they chose.`
     : "";
   const hasApplication = links.niatApplication.url !== "";
 
@@ -66,14 +69,14 @@ Step 1: which script is it written in?
 
 Step 2: which language is it? Decide from the grammar and the small everyday words, not from words like "bootcamp", "certificate", "register", "session", "link" or "free", which people use in every language.
 - Hindi: है, हैं, क्या, कब, कैसे, मुझे, नहीं, होगा, में, और, चाहिए / hai, kya, kab, kaise, mujhe, nahi, hoga, mein, aur, chahiye, milega
-- Marathi: आहे, आहेत, काय, कधी, कसे, कसा, मला, नाही, होईल, होणार, मध्ये, आणि, का, पाहिजे / aahe, kay, kadhi, kasa, kase, mala, nahi, hoil, honar, madhe, ani, ka, pahije, milel
+- Marathi: आहे, आहेत, काय, कधी, कसे, कसा, मला, नाही, होईल, होणार, मध्ये, आणि, का, पाहिजे, मिळाली, मिळाला, मिळेल, झाली / aahe, kay, kadhi, kasa, kase, mala, nahi, hoil, honar, madhe, ani, ka, pahije, milel
 - Telugu: eppudu, enti, emiti, ela, undi, unda, untunda, avtundi, kavali, kavala, cheyali, cheyadam, ledu, leka, naaku, vastunda, saripotunda
 - Kannada: yavaga, yaavaga, hege, enu, ide, idya, agutte, aagutte, beku, beka, saaku, saaka, athava, madodu, madbeku, illa, nanage, sigutta, gottu
 - Tamil: eppo, eppodhu, enna, epdi, eppadi, irukku, irukka, venum, venuma, aagum, pannanum, pannalama, podhum, podhuma, illa, enakku, kidaikkuma
 - Malayalam: eppol, eppozha, enthu, enthanu, engane, undo, aanu, aano, venam, cheyyanam, illa, enikku, kittumo
 - Spanish: qué, cómo, cuándo, es, hay, puedo, necesito, gratis, gracias
 
-Hindi and Marathi share the Devanagari script and many words, so look closely. "बूटकॅम्प कधी सुरू होणार आहे?" is Marathi (कधी, होणार आहे). "बूटकैंप कब शुरू होगा?" is Hindi (कब, होगा). If you answer a Marathi speaker in Hindi, or the other way round, they notice at once.
+Hindi and Marathi share the Devanagari script and many words, so look closely. "बूटकॅम्प कधी सुरू होणार आहे?" is Marathi (कधी, होणार आहे). "बूटकैंप कब शुरू होगा?" is Hindi (कब, होगा). "मला सेशन लिंक मिळाली नाही" is Marathi (मला, मिळाली); the Hindi would be "मुझे सेशन लिंक नहीं मिला". If you answer a Marathi speaker in Hindi, or the other way round, they notice at once.
 
 A short Latin-letter message is not English just because most of its words are English: a question ending in a particle such as "aa?", "ah?", "aa", "kya?", "ka?", "aano?", "unda?" ("bootcamp free aa?", "certificate vastunda?", "free hai kya?") is an Indian language typed in Latin letters, so answer in that Romanized language. If "aa?" is the only clue, treat it as Telugu.
 
@@ -132,13 +135,17 @@ ${
 }
 ${
   hasSessions
-    ? `- "join_session": the button that opens the live session. Students register first; this button is for joining the session itself. It is for when the user asks for the joining link or session link, how to join or enter the live session, or says they registered but did not get their link or cannot find it.
-  - Sessions are offered in ${offered.join(", ")}. There is a separate joining link for each session language, and the app shows only one. So first find out which session the user wants to attend. If the user has not named the session language in this chat, do not add the button yet: ask which session they want to attend. Every time you ask this, whatever the user's problem with the link is (not received, lost, not opening, error), put every one of the session languages as the "followups", one per language and nothing else (${JSON.stringify(offered)}), so they can tap one. Use "status":"chat" for that question. The language the user is writing in does not tell you their session; only what they say does (for example "Telugu session", "Hindi batch", or tapping "Kannada").
-  - You have the joining link for these session languages: ${langList}.${noLinkYet.length ? ` For ${noLinkYet.join(" or ")}, ${whereElse}.` : ""}
-  - Once the user has named a session language you have the link for, add "join_session", set "sessionLang" in the META block to that language exactly as written here (${langList}), and tell the user to tap the button below to open their session. ${timeRule} The button is the answer: do not use the fallback sentence with it.
-  - ${dayRule}
+    ? `- "join_session": the button that opens the live session. Students register first; this button is for joining the session itself. It is for when the user asks for the joining link or session link, how to join or enter the live session, or says they registered but did not get their link or cannot find it. It is also for a user who wants to change or switch their session language, or attend in a different language from the one they chose earlier: they are free to do that, so do not use the fallback sentence or the support button for it. Treat it as a request for the joining link of the language they prefer now and follow the same steps, asking which language they would like now.
+  - Sessions are offered in ${offered.join(", ")}${multiDay ? `, on ${sessionDays.join(" and ")}` : ""}. There is a separate joining link for each ${multiDay ? "day and each " : ""}session language, and the app shows only one. So before you add the button you need ${multiDay ? "two things from the user, in this order: the day of their session, then the session language" : "the session language"}. The language the user is writing in does not tell you their session; only what they say does (for example "Telugu session", "Hindi batch", or tapping "Kannada"). Whatever the user's problem with the link is (not received, lost, not opening, error), follow these steps.
+${
+  multiDay
+    ? `  - Step 1, the day: if the user has not said in this chat which day their session is, do not add the button and do not ask about the language yet. Ask only whether their session is on ${dayList}, and put exactly ${JSON.stringify(sessionDays)} as the "followups", nothing else, so they can tap one. Use "status":"chat".
+  - Step 2, the language: once the day is known, if the user has not named the session language, mention the day they chose and ask which language they want to attend the session in. Put the session languages as the "followups", one per language and nothing else: ${chipsByDay}. Use "status":"chat". If the user already named the language earlier, do not ask again.`
+    : `  - The joining links you have are for the ${sessionDays[0]} sessions, so do not ask the user which day. If the user has not named the session language in this chat, do not add the button yet: ask which session they want to attend, and put the session languages as the "followups", one per language and nothing else: ${chipsByDay}. Use "status":"chat".`
+}
+  - ${multiDay ? "Step 3, the link: you" : "You"} have joining links for these sessions: ${linksByDay}. Once you know ${multiDay ? "the day and the language, and that pair is in this list" : "the language, and it is in this list"}, add "join_session", set "day" in the META block to ${multiDay ? `the day (${dayList})` : `"${sessionDays[0]}"`} and "sessionLang" to the language, both exactly as written here, and tell the user to tap the button below to open their session. ${timeRule} The button is the answer: do not use the fallback sentence with it.
+  - If the session the user wants is offered but is not in that list (${noLinkYet.length ? `${noLinkYet.join(" or ")} on any day, or ` : ""}a day and language pair that is missing), ${whereElse}. Never give the link of another day or another language in its place.
   - If the user wants a session in a language that is not offered at all, say sessions are offered in ${offered.join(", ")} and ask which of these they want.
-  - The links are for the day named above only. If the user asks for the link of another day (for example Saturday), never give this day's link in its place, not even after they pick a language: ${whereElse}.
   - When someone who may not have registered asks how to join, add "register" instead and explain that the joining link comes after registration, in the WhatsApp community.
   - This button opens the live session only. It is not the WhatsApp channel, community or any other group, so never add it for questions about those.`
     : `- You do not have the session joining links. Tell users what the knowledge base says about how the joining link is shared.`
