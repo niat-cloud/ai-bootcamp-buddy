@@ -1,6 +1,7 @@
 import { buildRequest, describeError, getClient, MetaSplitter, normaliseTurns, type ChatTurn } from "@/lib/chat";
 import { loadLinks } from "@/lib/knowledge";
-import { checkRateLimit } from "@/lib/rateLimit";
+import { checkLimits, DAY_MS, rateLimitConfig } from "@/lib/rateLimit";
+import { DAILY_CAP_MESSAGE, DAILY_MESSAGE_CAP } from "@/lib/limits";
 import { LIMITS, type AttachmentPayload, type ChatRequestBody, type StreamEvent } from "@/lib/types";
 
 export const runtime = "nodejs";
@@ -59,12 +60,19 @@ export async function POST(req: Request) {
     lastTurn.content = "(The user sent the attached file without typing a message.)";
   }
 
-  // Rate limit by IP address and by device, whichever fills first.
+  // Two limits: a short burst limit per IP address and per device, and a daily cap per device.
+  // The daily cap is per device only, because many students share one IP address (college Wi-Fi, mobile networks).
   const ip = (req.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-  const wait = checkRateLimit([`ip:${ip}`, `device:${deviceId}`]);
-  if (wait > 0) {
-    return json(429, "You have sent a lot of messages. Please wait a few minutes and try again.", {
-      "Retry-After": String(wait),
+  const burst = rateLimitConfig();
+  const blocked = checkLimits([
+    { key: `ip:${ip}`, ...burst },
+    { key: `device:${deviceId}`, ...burst },
+    { key: `day:${deviceId}`, max: DAILY_MESSAGE_CAP, windowMs: DAY_MS },
+  ]);
+  if (blocked) {
+    const daily = blocked.limit.key.startsWith("day:");
+    return json(429, daily ? DAILY_CAP_MESSAGE : "You have sent a lot of messages. Please wait a few minutes and try again.", {
+      "Retry-After": String(blocked.retryAfter),
     });
   }
 

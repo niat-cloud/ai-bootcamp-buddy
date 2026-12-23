@@ -28,7 +28,7 @@ lib/
   prompt.ts                  The system prompt: answering rules and language rules
   chat.ts                    Builds the Claude request (model, prompt caching), reads the reply
   knowledge.ts               Loads knowledge/*.md, *.txt and links.json
-  rateLimit.ts               30 messages per 10 minutes per IP and per device
+  rateLimit.ts               30 messages per 10 minutes per IP and per device; 25 messages a day per device (lib/limits.ts)
   clientStore.ts             Device ID and chat history in the browser's localStorage
   clientFiles.ts             Attachment checks and photo compression
   types.ts                   Shared types and limits

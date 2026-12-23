@@ -3,7 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toPayload, type PendingFile } from "@/lib/clientFiles";
-import { getDeviceId, loadChats, saveChats, titleFrom, uuid, type Chat, type ChatMessage } from "@/lib/clientStore";
+import { countMessageSent, getDeviceId, loadChats, messagesSentToday, saveChats, titleFrom, uuid, type Chat, type ChatMessage } from "@/lib/clientStore";
+import { DAILY_CAP_MESSAGE, DAILY_MESSAGE_CAP } from "@/lib/limits";
 import type { ChatRequestBody, PublicLinks, StreamEvent } from "@/lib/types";
 import { BotMascot } from "./Bot";
 import { Composer } from "./Composer";
@@ -129,6 +130,10 @@ export function ChatApp({ links, embed = false }: { links: PublicLinks; embed?: 
         patchMessage(chatId, botMsg.id, (m) => (m.content ? m : { ...m, content: message, error: true }));
 
       try {
+        if (messagesSentToday(deviceId) >= DAILY_MESSAGE_CAP) {
+          fail(DAILY_CAP_MESSAGE);
+          return;
+        }
         const res = await fetch("/api/chat", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -143,6 +148,7 @@ export function ChatApp({ links, embed = false }: { links: PublicLinks; embed?: 
           );
           return;
         }
+        countMessageSent(deviceId);
         const reader = res.body.getReader();
         const decoder = new TextDecoder();
         let pending = "";

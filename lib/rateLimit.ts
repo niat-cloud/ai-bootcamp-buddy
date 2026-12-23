@@ -1,8 +1,11 @@
 // A sliding-window rate limit kept in memory.
 // On Vercel each server instance has its own memory, so this is a first line of defence, not an
 // exact count. Phase 2 moves the counters to Vercel KV so every instance shares them.
+// Two limits use it: a short burst limit per IP and per device, and a daily cap per device.
 
 const hits = new Map<string, number[]>();
+
+export const DAY_MS = 24 * 60 * 60_000;
 
 export function rateLimitConfig() {
   const max = Number(process.env.RATE_LIMIT_MAX) || 30;
@@ -10,26 +13,37 @@ export function rateLimitConfig() {
   return { max, windowMs: windowMin * 60_000 };
 }
 
-/** Returns the seconds to wait if any key is over the limit, or 0 if the request may go ahead. */
-export function checkRateLimit(keys: string[], now = Date.now()): number {
-  const { max, windowMs } = rateLimitConfig();
-  let retryAfter = 0;
+export interface Limit {
+  key: string;
+  max: number;
+  windowMs: number;
+}
+
+/**
+ * Checks every limit; if all pass, counts this request against each of them.
+ * Returns the limit that is full (with the seconds to wait), or null if the request may go ahead.
+ */
+export function checkLimits(limits: Limit[], now = Date.now()): { limit: Limit; retryAfter: number } | null {
+  let blocked: { limit: Limit; retryAfter: number } | null = null;
   const fresh: [string, number[]][] = [];
-  for (const key of keys) {
-    const recent = (hits.get(key) ?? []).filter((t) => now - t < windowMs);
-    if (recent.length >= max) retryAfter = Math.max(retryAfter, Math.ceil((recent[0] + windowMs - now) / 1000));
-    fresh.push([key, recent]);
+  for (const limit of limits) {
+    const recent = (hits.get(limit.key) ?? []).filter((t) => now - t < limit.windowMs);
+    if (recent.length >= limit.max) {
+      const retryAfter = Math.ceil((recent[0] + limit.windowMs - now) / 1000);
+      if (!blocked || retryAfter > blocked.retryAfter) blocked = { limit, retryAfter };
+    }
+    fresh.push([limit.key, recent]);
   }
-  if (retryAfter > 0) return retryAfter;
+  if (blocked) return blocked;
   for (const [key, recent] of fresh) {
     recent.push(now);
     hits.set(key, recent);
   }
-  // Keep the map from growing without limit.
+  // Keep the map from growing without limit: drop keys with nothing in the last day.
   if (hits.size > 5000) {
     for (const [key, times] of hits) {
-      if (times.every((t) => now - t >= windowMs)) hits.delete(key);
+      if (times.every((t) => now - t >= DAY_MS)) hits.delete(key);
     }
   }
-  return retryAfter;
+  return null;
 }

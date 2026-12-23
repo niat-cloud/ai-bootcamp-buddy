@@ -15,7 +15,6 @@ export function buildInstructions(links: PublicLinks): string {
   const sessionDays = Object.keys(links.sessions.byDay);
   const hasSessions = sessionDays.length > 0;
   const sessionLanguages = [...new Set(sessionDays.flatMap((d) => Object.keys(links.sessions.byDay[d])))];
-  const langList = sessionLanguages.join(", ");
   // Every session language on offer; some may not have a joining link here yet.
   const offered = links.sessions.languages.length ? links.sessions.languages : sessionLanguages;
   const noLinkYet = offered.filter((l) => !sessionLanguages.includes(l));
