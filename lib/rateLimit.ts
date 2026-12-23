@@ -1,14 +1,13 @@
 // A sliding-window rate limit kept in memory.
 // On Vercel each server instance has its own memory, so this is a first line of defence, not an
 // exact count. Phase 2 moves the counters to Vercel KV so every instance shares them.
-// Two limits use it: a short burst limit per IP and per device, and a daily cap per device.
 
 const hits = new Map<string, number[]>();
 
 export const DAY_MS = 24 * 60 * 60_000;
 
 export function rateLimitConfig() {
-  const max = Number(process.env.RATE_LIMIT_MAX) || 30;
+  const max = Number(process.env.RATE_LIMIT_MAX) || 25;
   const windowMin = Number(process.env.RATE_LIMIT_WINDOW_MINUTES) || 10;
   return { max, windowMs: windowMin * 60_000 };
 }

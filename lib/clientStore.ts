@@ -81,24 +81,3 @@ export function titleFrom(text: string, fallback = "New chat"): string {
   const chars = Array.from(clean);
   return chars.length <= 42 ? clean : chars.slice(0, 40).join("").trimEnd() + "…";
 }
-
-// Daily message count, kept in the browser so a student at the cap is stopped before a request is sent.
-const dailyKey = (deviceId: string) => `niat-bootcamp:daily:${deviceId}`;
-const today = () => new Date().toLocaleDateString("en-CA");
-
-export function messagesSentToday(deviceId: string): number {
-  try {
-    const saved = JSON.parse(localStorage.getItem(dailyKey(deviceId)) ?? "null") as { day?: string; count?: number } | null;
-    return saved?.day === today() && typeof saved.count === "number" ? saved.count : 0;
-  } catch {
-    return 0;
-  }
-}
-
-export function countMessageSent(deviceId: string): void {
-  try {
-    localStorage.setItem(dailyKey(deviceId), JSON.stringify({ day: today(), count: messagesSentToday(deviceId) + 1 }));
-  } catch {
-    // Storage is full or blocked: the server still enforces the cap.
-  }
-}

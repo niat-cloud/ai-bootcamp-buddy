@@ -28,7 +28,7 @@ lib/
   prompt.ts                  The system prompt: answering rules and language rules
   chat.ts                    Builds the Claude request (model, prompt caching), reads the reply
   knowledge.ts               Loads knowledge/*.md, *.txt and links.json
-  rateLimit.ts               30 messages per 10 minutes per IP and per device; 25 messages a day per device (lib/limits.ts)
+  rateLimit.ts               25 messages per 10 minutes per IP and per device
   clientStore.ts             Device ID and chat history in the browser's localStorage
   clientFiles.ts             Attachment checks and photo compression
   types.ts                   Shared types and limits
@@ -58,7 +58,7 @@ public/logo.png              Placeholder logo. Replace with the NIAT logo (squar
 | `SUPPORT_FORM_URL` | No | value in `knowledge/links.json` | The official support form. The bot sends users there when it cannot answer, and for a lost WhatsApp community invite. |
 | `REGISTRATION_URL` | No | value in `knowledge/links.json` | The bootcamp registration link behind the "Register" button. |
 | `NIAT_APPLICATION_URL` | No | value in `knowledge/links.json` | The NIAT application link behind the "Apply to NIAT" button. |
-| `RATE_LIMIT_MAX` | No | `30` | Messages allowed per IP address and per device in one window. |
+| `RATE_LIMIT_MAX` | No | `25` | Messages allowed per IP address and per device in one window. |
 | `RATE_LIMIT_WINDOW_MINUTES` | No | `10` | Length of the rate-limit window. |
 | `LANG_TEST_JUDGE_MODEL` | No | `claude-sonnet-5-5` | Used only by `npm run test:lang` to identify the reply language. |
 
